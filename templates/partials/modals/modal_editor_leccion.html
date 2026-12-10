@@ -1,0 +1,81 @@
+<!-- MODAL 1: EDITOR DE LECCIÓN Y CUESTIONARIO -->
+<div class="modal fade" id="modalEditorLeccion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white">
+                    <i class="bi bi-play-circle text-info me-2"></i>Editor de Lección
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted-custom small">Título de la Lección</label>
+                        <input type="text" class="form-control" id="lecTituloInput" placeholder="Ej. Estructuras condicionales">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted-custom small">Link del Video de la Lección</label>
+                        <input type="url" class="form-control" id="lecVideoInput" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted-custom small">Descripción de la Lección</label>
+                        <textarea class="form-control" id="lecDescInput" rows="2" placeholder="Resumen breve de lo que trata el video..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted-custom small">Apuntes de la Lección</label>
+                        <textarea class="form-control" id="lecApuntesInput" rows="4" placeholder="Escribe aquí los conceptos clave, ejemplos de código o notas de estudio para el estudiante..."></textarea>
+                    </div>
+                </div>
+
+                <hr class="border-secondary">
+
+                <!-- Cuestionario de la Lección -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-white mb-0"><i class="bi bi-patch-question-fill text-info me-2"></i>Cuestionario de Repaso</h5>
+                        <span class="text-muted-custom small">Añade preguntas de selección simple y marca cuál es la respuesta correcta.</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-uclacode btn-sm" onclick="agregarPreguntaCuestionario()">
+                        <i class="bi bi-plus-lg me-1"></i> Añadir pregunta
+                    </button>
+                </div>
+
+                <div id="contenedorPreguntasCuestionario">
+                    <!-- Pregunta 1 de ejemplo -->
+                    <div class="card bg-dark border border-secondary p-3 mb-3 pregunta-item" id="preg-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-uclacode">Pregunta</span>
+                            <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" onclick="eliminarElemento('preg-1')"><i class="bi bi-trash"></i></button>
+                        </div>
+                        <input type="text" class="form-control form-control-sm mb-3" placeholder="Escribe el enunciado de la pregunta..." value="¿Qué símbolo se usa para obtener la dirección de memoria de una variable?">
+
+                        <label class="form-label text-muted-custom small mb-2">Opciones de respuesta (selecciona la correcta):</label>
+                        <div class="input-group input-group-sm mb-2">
+                            <div class="input-group-text bg-dark border-secondary">
+                                <input class="form-check-input mt-0" type="radio" name="resp-preg-1" checked>
+                            </div>
+                            <input type="text" class="form-control" value="&amp; (Ampersand)">
+                        </div>
+                        <div class="input-group input-group-sm mb-2">
+                            <div class="input-group-text bg-dark border-secondary">
+                                <input class="form-check-input mt-0" type="radio" name="resp-preg-1">
+                            </div>
+                            <input type="text" class="form-control" value="* (Asterisco)">
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-text bg-dark border-secondary">
+                                <input class="form-check-input mt-0" type="radio" name="resp-preg-1">
+                            </div>
+                            <input type="text" class="form-control" value="# (Numeral)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary">
+                <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-uclacode btn-sm px-4" onclick="guardarLeccionModal()">Guardar lección</button>
+            </div>
+        </div>
+    </div>
+</div>

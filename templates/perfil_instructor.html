@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Configuración del Instructor{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_admin.html' with active_nav='configuracion' %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+
+                <div class="mb-4">
+                    <h3 class="fw-bold text-white mb-1">Configuración del Instructor</h3>
+                    <p class="text-muted-custom small mb-0">Administra tu información de perfil y credenciales de acceso.</p>
+                </div>
+
+                {% include 'partials/profile_form.html' with default_name=user.username|default:'Prof. UCLACODE' default_email=user.email|default:'instructor@uclacode.edu.ve' success_msg='Cambios del perfil del instructor guardados correctamente.' %}
+
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block footer %}
+    {% include 'partials/footer.html' %}
+{% endblock %}

@@ -1,0 +1,44 @@
+<!-- MODAL 2: EDITOR DE EXAMEN PARCIAL (CON CRITERIOS IA) -->
+<div class="modal fade" id="modalEditorExamen" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white">
+                    <i class="bi bi-award-fill text-info me-2"></i>Configurar Examen del Módulo
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom small">Título del Examen</label>
+                    <input type="text" class="form-control" id="examTituloInput" value="Examen Parcial I: Lógica y Condicionales">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom small">Enunciado del Examen (Problema a resolver por el estudiante)</label>
+                    <textarea class="form-control" id="examEnunciadoInput" rows="4" placeholder="Describe detalladamente el ejercicio de programación que el alumno deberá codificar...">Desarrolle un algoritmo que solicite tres notas parciales de un estudiante, calcule su promedio final e indique si aprobó (nota >= 10) o reprobó, validando que las notas estén entre 0 y 20.</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom small">
+                        <i class="bi bi-cpu text-info me-1"></i> Criterios de Evaluación para la IA (Rúbrica)
+                    </label>
+                    <textarea class="form-control" id="examCriteriosInput" rows="3" placeholder="Indica a la IA qué aspectos debe evaluar y cuánto vale cada uno...">1. Lectura correcta de las tres variables (20%). 2. Validación de rango entre 0 y 20 (30%). 3. Cálculo exacto del promedio (20%). 4. Estructura condicional correcta para aprobado/reprobado (30%).</textarea>
+                </div>
+
+                <div class="mb-0">
+                    <label class="form-label text-muted-custom small">
+                        <i class="bi bi-terminal text-info me-1"></i> Posibles Resultados / Salidas Esperadas
+                    </label>
+                    <textarea class="form-control" id="examResultadosInput" rows="3" placeholder="Escribe ejemplos de entradas y las salidas esperadas para validar la solución...">Entrada: 15, 12, 18 -> Salida esperada: "Promedio: 15.0 - Aprobado"
+Entrada: 8, 9, 7 -> Salida esperada: "Promedio: 8.0 - Reprobado"
+Entrada: 25, 10, 10 -> Salida esperada: "Error: Nota fuera de rango"</textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary">
+                <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-uclacode btn-sm px-4" onclick="guardarExamenModal()">Guardar examen</button>
+            </div>
+        </div>
+    </div>
+</div>

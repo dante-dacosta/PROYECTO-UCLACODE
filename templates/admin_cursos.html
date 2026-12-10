@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Gestión de Cursos{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_admin.html' with active_nav='cursos' %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+
+        <!-- Cabecera con botón para crear nuevo curso -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h3 class="fw-bold text-white mb-1"><i class="bi bi-journal-code text-info me-2"></i>Gestión de Cursos</h3>
+                <p class="text-muted-custom small mb-0">Crea nuevos cursos, revisa los alumnos inscritos y administra tu catálogo.</p>
+            </div>
+            <button class="btn btn-uclacode px-4 py-2" type="button" data-bs-toggle="modal" data-bs-target="#modalNuevoCurso">
+                <i class="bi bi-plus-lg me-1"></i> Crear nuevo curso
+            </button>
+        </div>
+
+        <!-- LISTA DESPLEGABLE DE CURSOS -->
+        <section>
+            <div class="accordion" id="accordionCursosAdmin">
+                {% if cursos %}
+                    {% for curso in cursos %}
+                        {% include 'partials/admin_curso_item.html' with item_id=curso.id badge=curso.nivel titulo=curso.titulo nivel=curso.nivel estudiantes=curso.total_estudiantes|default:0 actualizacion=curso.actualizado_en|default:"Reciente" descripcion=curso.descripcion expanded=forloop.first %}
+                    {% endfor %}
+                {% else %}
+                    {% include 'partials/admin_curso_item.html' with item_id="curso-item-1" badge="Fundamentos" titulo="Programación I: Lógica y Algoritmos" nivel="Principiante" estudiantes="124" actualizacion="18 de Noviembre, 2026 - 04:30 PM" descripcion="Aprende desde cero los fundamentos de la lógica computacional, variables, tipos de datos, condicionales, ciclos y resolución de problemas algorítmicos. Este curso está estructurado para acompañar las primeras evaluaciones universitarias con ejercicios prácticos y simulacros orientados a reforzar tu razonamiento lógico antes de pasar a estructuras más complejas." expanded=True %}
+
+                    {% include 'partials/admin_curso_item.html' with item_id="curso-item-2" badge="Intermedio" titulo="Programación Orientada a Objetos" nivel="Intermedio" estudiantes="86" actualizacion="12 de Noviembre, 2026 - 11:15 AM" descripcion="Domina el modelado de sistemas mediante clases, objetos, encapsulamiento, herencia, polimorfismo e interfaces aplicadas a casos prácticos." expanded=False %}
+
+                    {% include 'partials/admin_curso_item.html' with item_id="curso-item-3" badge="Avanzado" titulo="Estructuras de Datos y Punteros" nivel="Avanzado" estudiantes="54" actualizacion="05 de Noviembre, 2026 - 02:40 PM" descripcion="Profundiza en gestión de memoria dinámica, punteros, listas enlazadas, pilas, colas, árboles y análisis de complejidad algorítmica." expanded=False %}
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/modals/modal_nuevo_curso.html' %}
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        function eliminarCurso(elementId, nombreCurso) {
+            if (confirm(`¿Seguro que deseas eliminar el curso "${nombreCurso}"? Esta acción no se puede deshacer.`)) {
+                const elemento = document.getElementById(elementId);
+                if (elemento) {
+                    elemento.remove();
+                }
+            }
+        }
+    </script>
+{% endblock %}

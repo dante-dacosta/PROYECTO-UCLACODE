@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="{% url 'index_log' %}">
+            <i class="bi bi-code-slash"></i> UCLACODE
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <form class="d-flex mx-auto my-2 my-lg-0 w-50" action="{% url 'catalogo' %}" method="get">
+                <input name="q" class="form-control me-2 bg-white" type="search" placeholder="¿Qué concepto de programación quieres aprender hoy?" aria-label="Search">
+                <button class="btn btn-outline-uclacode" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link {% if active_nav == 'mis_cursos' %}text-white active{% else %}text-muted-custom{% endif %}" href="{% url 'index_log' %}">
+                        <i class="bi bi-journal-code me-1"></i> Mis Cursos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_nav == 'explorar' %}text-white active{% else %}text-muted-custom{% endif %}" href="{% url 'catalogo' %}">
+                        <i class="bi bi-book"></i> Explorar
+                    </a>
+                </li>
+                {% include 'partials/user_dropdown.html' with extra_margin=True %}
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,49 @@
+<!-- MODAL DE PAGO MÓVIL -->
+<div class="modal fade" id="modalPagoMovil" tabindex="-1" aria-labelledby="modalPagoMovilLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white" id="modalPagoMovilLabel">
+                    <i class="bi bi-phone text-info me-2"></i>Pago Móvil - UCLACODE
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <!-- Tarjeta con datos de Pago Móvil -->
+                    <div class="card bg-dark border border-info p-3 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-uclacode">Datos de Pago Móvil</span>
+                            <strong class="text-info fs-5" id="modalPagoMonto">$0.00</strong>
+                        </div>
+                        <div class="small text-muted-custom">
+                            <div class="mb-1"><strong class="text-white">Banco:</strong> Banesco (0134)</div>
+                            <div class="mb-1"><strong class="text-white">Teléfono:</strong> 0414-0000000</div>
+                            <div class="mb-1"><strong class="text-white">RIF / Cédula:</strong> V-25.000.000</div>
+                            <div id="modalPagoCursos" class="mt-2 text-info"></div>
+                        </div>
+                    </div>
+
+                    <!-- Subir captura del pago realizado -->
+                    <div class="mb-3">
+                        <label for="inputCapturaPago" class="form-label text-white small fw-bold">
+                            <i class="bi bi-upload text-info me-1"></i> Subir captura del pago realizado
+                        </label>
+                        <input type="file" name="comprobante" class="form-control bg-dark text-white border-secondary" id="inputCapturaPago" accept="image/*" onchange="validarCapturaPago(event)">
+                        <div id="previewCapturaContainer" class="mt-3 d-none text-center bg-dark p-2 rounded border border-secondary">
+                            <img id="previewCapturaImg" src="" alt="Captura de pago" class="img-fluid rounded" style="max-height: 180px; object-fit: contain;">
+                            <p class="text-success small mt-2 mb-0" id="nombreArchivoCaptura"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-uclacode btn-sm px-4" id="btnSolicitarAcceso" onclick="solicitarAccesoCurso()" disabled>
+                        <i class="bi bi-unlock-fill me-1"></i> Solicitar el acceso al curso
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,329 @@
+/* Paleta de colores inspirada en el logo de UCLACODE */
+        :root {
+            --uclacode-bg: #14171c;      /* Fondo oscuro principal */
+            --uclacode-card: #1e2229;    /* Fondo de tarjetas y contenedores */
+            --uclacode-blue: #00b4d8;    /* Azul cian brillante del logo */
+            --uclacode-blue-hover: #0096c7; /* Tono para hover del azul */
+            --uclacode-text: #f0f6fc;    /* Texto principal claro */
+            --uclacode-muted: #8b949e;   /* Texto secundario */
+            --uclacode-border: #30363d;  /* Bordes sutiles */
+        }
+
+        body {
+            background-color: var(--uclacode-bg);
+            color: var(--uclacode-text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--uclacode-card) !important;
+            border-bottom: 1px solid var(--uclacode-border);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--uclacode-blue) !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buscador */
+        .form-control {
+            background-color: #0d1117;
+            border-color: var(--uclacode-border);
+            color: var(--uclacode-text);
+        }
+
+        .form-control:focus {
+            background-color: #0d1117;
+            border-color: var(--uclacode-blue);
+            color: var(--uclacode-text);
+            box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+        }
+
+        /* Tarjetas y Banner */
+        .card-curso, .banner-destacado {
+            background-color: var(--uclacode-card);
+            border: 1px solid var(--uclacode-border);
+            color: var(--uclacode-text);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-curso:hover {
+            transform: translateY(-4px);
+            border-color: var(--uclacode-blue);
+        }
+
+        /* Botones personalizados con el azul del logo */
+        .btn-uclacode {
+            background-color: var(--uclacode-blue);
+            color: #0d1117;
+            font-weight: 600;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-uclacode:hover {
+            background-color: var(--uclacode-blue-hover);
+            color: #ffffff;
+        }
+
+        .btn-outline-uclacode {
+            color: var(--uclacode-blue);
+            border-color: var(--uclacode-blue);
+            font-weight: 500;
+        }
+
+        .btn-outline-uclacode:hover {
+            background-color: var(--uclacode-blue);
+            color: #0d1117;
+        }
+
+        /* Badges / Etiquetas */
+        .badge-uclacode {
+            background-color: rgba(0, 180, 216, 0.15);
+            color: var(--uclacode-blue);
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+
+        /* Barras de progreso */
+        .progress {
+            background-color: #0d1117;
+            border: 1px solid var(--uclacode-border);
+        }
+
+        .progress-bar {
+            background-color: var(--uclacode-blue);
+        }
+
+        .text-muted-custom {
+            color: var(--uclacode-muted) !important;
+        }
+
+        /* --- ESTILOS DEL CHATBOT FLOTANTE --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1080;
+        }
+
+        .chat-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--uclacode-blue);
+            color: #0d1117;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.4);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background-color 0.2s;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.08);
+            background-color: var(--uclacode-blue-hover);
+            color: #ffffff;
+        }
+
+        .chat-box-container {
+            position: absolute;
+            bottom: 0px;
+            right: 0;
+            width: 350px;
+            height: 400px;
+            background-color: var(--uclacode-card);
+            border: 1px solid var(--uclacode-border);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            display: none; /* Oculto por defecto */
+        }
+
+        .chat-box-header {
+            background-color: #0d1117;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uclacode-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-box-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .chat-message.bot {
+            background-color: #0d1117;
+            border: 1px solid var(--uclacode-border);
+            color: var(--uclacode-text);
+            align-self: flex-start;
+        }
+
+        .chat-message.user {
+            background-color: var(--uclacode-blue);
+            color: #0d1117;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .chat-box-footer {
+            padding: 10px;
+            background-color: #0d1117;
+            border-top: 1px solid var(--uclacode-border);
+        }
+
+        .cart-widget {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1075;
+        }
+
+        .cart-toggle-btn {
+            height: 52px;
+            border-radius: 999px;
+            background-color: var(--uclacode-card);
+            color: var(--uclacode-blue);
+            border: 1px solid var(--uclacode-blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+            font-weight: 600;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .cart-toggle-btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--uclacode-blue);
+            color: #0d1117;
+        }
+
+        .cart-box-container {
+            position: absolute;
+            bottom: 66px;
+            left: 0;
+            width: 340px;
+            max-height: 420px;
+            background-color: var(--uclacode-card);
+            border: 1px solid var(--uclacode-border);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart-box-header {
+            background-color: #0d1117;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uclacode-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-box-body {
+            padding: 14px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cart-box-footer {
+            padding: 12px 14px;
+            background-color: #0d1117;
+            border-top: 1px solid var(--uclacode-border);
+        }
+
+        .editor-textarea {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            min-height: 320px;
+            resize: vertical;
+            background-color: #0d1117 !important;
+            color: #e6edf3 !important;
+            border-color: var(--uclacode-border) !important;
+        }
+
+        .consola-salida {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            min-height: 130px;
+            max-height: 220px;
+            overflow-y: auto;
+            background-color: #0d1117;
+            color: #9be9a8;
+            border: 1px solid var(--uclacode-border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        /* --- CALENDARIO DE CLASES PERSONALIZADAS --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--uclacode-muted);
+            font-weight: 600;
+            padding-bottom: 4px;
+        }
+
+        .calendar-day-btn {
+            border-radius: 8px;
+            padding: 7px 0;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid transparent;
+            background-color: #0d1117;
+            color: var(--uclacode-muted);
+            transition: all 0.15s ease;
+        }
+
+        .calendar-day-btn.calendar-day-available {
+            color: var(--uclacode-text);
+            border-color: rgba(0, 180, 216, 0.45);
+            background-color: rgba(0, 180, 216, 0.12);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .calendar-day-btn.calendar-day-available:hover {
+            border-color: var(--uclacode-blue);
+            background-color: rgba(0, 180, 216, 0.25);
+        }
+
+        .calendar-day-btn.calendar-day-selected {
+            background-color: var(--uclacode-blue) !important;
+            color: #0d1117 !important;
+            border-color: var(--uclacode-blue) !important;
+            font-weight: 700;
+        }
+
+        .calendar-day-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }

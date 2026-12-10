@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Dashboard del Estudiante{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_student.html' with active_nav='mis_cursos' %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+
+        <!-- BANNER DE "CONTINUAR APRENDIZAJE" -->
+        <section class="mb-5">
+            <h4 class="mb-3 fw-bold text-white">Continuar viendo</h4>
+            <div class="card banner-destacado p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <img src="https://via.placeholder.com/300x160" class="img-fluid rounded border border-secondary" alt="Miniatura Clase">
+                    </div>
+                    <div class="col-md-8 mt-3 mt-md-0">
+                        <span class="badge badge-uclacode mb-2">Estructuras de Datos • Módulo 2</span>
+                        <h3 class="fw-bold text-white">Punteros y Gestión de Memoria en Python</h3>
+                        <p class="text-muted-custom mb-3">Lección 4 de 10: Asignación dinámica de memoria y referencias.</p>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <a href="{% url 'reproductor' %}" class="btn btn-uclacode px-4"><i class="bi bi-play-fill"></i> Continuar lección</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLICITUD DE CLASE PERSONALIZADA -->
+        <section class="mb-5">
+            <div class="card banner-destacado p-4 border-info border-opacity-50">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="bg-dark border border-info border-opacity-50 rounded-3 p-3 text-info fs-3 d-none d-sm-flex align-items-center justify-content-center">
+                            <i class="bi bi-person-video3"></i>
+                        </div>
+                        <div>
+                            <span class="badge badge-uclacode mb-2">Tutoría 1 a 1</span>
+                            <h4 class="fw-bold text-white mb-1">¿Necesitas ayuda con un tema puntual o parcial?</h4>
+                            <p class="text-muted-custom small mb-0">
+                                Agenda una clase personalizada con el instructor sobre el tema que necesites reforzar y consulta los días disponibles.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button"
+                            class="btn btn-uclacode px-4 py-2 flex-shrink-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalClasePersonalizada">
+                        <i class="bi bi-calendar-plus me-1"></i> Solicitar clase personalizada
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID DE CURSOS ACTIVOS -->
+        <section>
+            <h4 class="mb-3 fw-bold text-white">Tus Cursos Activos</h4>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% if inscripciones %}
+                    {% for insc in inscripciones %}
+                        {% include 'partials/curso_card.html' with badge=insc.curso.nivel titulo=insc.curso.titulo descripcion=insc.curso.descripcion show_progress=True progreso=insc.progreso|default:0 %}
+                    {% endfor %}
+                {% else %}
+                    {% include 'partials/curso_card.html' with badge="Fundamentos" titulo="Programación I: Lógica y Algoritmos" descripcion="Domina las bases lógicas, condicionales y ciclos para resolver cualquier problema de código." show_progress=True progreso=70 %}
+                    {% include 'partials/curso_card.html' with badge="Intermedio" titulo="Programación Orientada a Objetos" descripcion="Aprende clases, objetos, herencia y polimorfismo aplicado con ejemplos prácticos universitarios." show_progress=True progreso=25 %}
+                    {% include 'partials/curso_card.html' with badge="Inteligencia Artificial" titulo="Integración de APIs de IA" descripcion="Conecta modelos de lenguaje a tus aplicaciones web de manera segura." show_progress=True progreso=0 progress_bar_class="bg-warning" %}
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+{% endblock %}
+
+{% block footer %}
+    {% include 'partials/footer.html' %}
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/modals/modal_clase_personalizada.html' %}
+    {% include 'partials/chatbot_widget.html' with bot_greeting="¡Hola! Soy tu asistente virtual de UCLACODE. ¿En qué te puedo ayudar hoy con tus cursos o dudas de programación?" %}
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        const mesesES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        // Días disponibles de ejemplo (en backend se reemplazarán con los días habilitados por el instructor)
+        const diasDisponiblesPorMes = {
+            '2026-12': [11, 12, 14, 16, 18, 19, 21, 23, 28, 30],
+            '2027-01': [4, 6, 8, 9, 11, 13, 15, 18, 20, 22, 25, 27]
+        };
+
+        let mesActualCal = 11; // Diciembre (0-indexado)
+        let anioActualCal = 2026;
+        let fechaSeleccionadaISO = '';
+
+        function renderizarCalendarioClases() {
+            const grid = document.getElementById('calendarioDiasGrid');
+            const titulo = document.getElementById('calendarioMesTitulo');
+            if (!grid || !titulo) return;
+
+            titulo.textContent = `${mesesES[mesActualCal]} ${anioActualCal}`;
+            grid.innerHTML = '';
+
+            const primerDiaSemana = (new Date(anioActualCal, mesActualCal, 1).getDay() + 6) % 7; // Lunes = 0
+            const totalDiasMes = new Date(anioActualCal, mesActualCal + 1, 0).getDate();
+            const claveMes = `${anioActualCal}-${String(mesActualCal + 1).padStart(2, '0')}`;
+            const disponibles = diasDisponiblesPorMes[claveMes] || [3, 5, 10, 12, 17, 19, 24, 26];
+
+            for (let i = 0; i < primerDiaSemana; i++) {
+                const vacio = document.createElement('div');
+                grid.appendChild(vacio);
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const fechaISO = `${claveMes}-${String(dia).padStart(2, '0')}`;
+                const esDisponible = disponibles.includes(dia);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = dia;
+                btn.className = 'calendar-day-btn';
+
+                if (esDisponible) {
+                    btn.classList.add('calendar-day-available');
+                    if (fechaSeleccionadaISO === fechaISO) {
+                        btn.classList.add('calendar-day-selected');
+                    }
+                    btn.onclick = () => seleccionarDiaClase(fechaISO, dia);
+                } else {
+                    btn.disabled = true;
+                }
+
+                grid.appendChild(btn);
+            }
+        }
+
+        function cambiarMesCalendario(delta) {
+            mesActualCal += delta;
+            if (mesActualCal < 0) {
+                mesActualCal = 11;
+                anioActualCal--;
+            } else if (mesActualCal > 11) {
+                mesActualCal = 0;
+                anioActualCal++;
+            }
+            renderizarCalendarioClases();
+        }
+
+        function seleccionarDiaClase(fechaISO, dia) {
+            fechaSeleccionadaISO = fechaISO;
+            document.getElementById('claseFechaInput').value = fechaISO;
+            document.getElementById('textoFechaSeleccionada').textContent = `${dia} de ${mesesES[mesActualCal]} de ${anioActualCal}`;
+            renderizarCalendarioClases();
+        }
+
+        function enviarSolicitudClase(event) {
+            event.preventDefault();
+            const tema = document.getElementById('claseTemaInput').value.trim();
+            const fecha = document.getElementById('claseFechaInput').value;
+
+            if (!fecha) {
+                alert('Por favor selecciona uno de los días disponibles en el calendario.');
+                return;
+            }
+
+            alert(`¡Clase personalizada agendada!\nTema: ${tema}\nFecha: ${document.getElementById('textoFechaSeleccionada').textContent}`);
+            event.target.reset();
+            fechaSeleccionadaISO = '';
+            document.getElementById('claseFechaInput').value = '';
+            document.getElementById('textoFechaSeleccionada').textContent = 'Ningún día seleccionado';
+            renderizarCalendarioClases();
+            bootstrap.Modal.getInstance(document.getElementById('modalClasePersonalizada')).hide();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarCalendarioClases);
+    </script>
+{% endblock %}

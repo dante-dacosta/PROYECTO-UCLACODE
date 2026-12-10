@@ -1,0 +1,26 @@
+<!-- WIDGET DE CHATBOT FLOTANTE -->
+<div class="chat-widget">
+    <!-- Ventana del Chat -->
+    <div class="chat-box-container" id="chatBox">
+        <div class="chat-box-header">
+            <span class="fw-bold text-white small"><i class="bi bi-robot text-info"></i> {{ bot_title|default:"Tutor IA - UCLACODE" }}</span>
+            <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleChat()"></button>
+        </div>
+        <div class="chat-box-body d-flex flex-column" id="chatBoxBody">
+            <div class="chat-message bot">
+                {{ bot_greeting|default:"¡Hola! ¿Buscas información sobre algún curso de programación o tienes dudas sobre cómo registrarte? ¡Pregúntame!" }}
+            </div>
+        </div>
+        <div class="chat-box-footer">
+            <div class="input-group input-group-sm">
+                <input type="text" id="chatInput" class="form-control bg-dark text-white border-secondary" placeholder="{{ bot_placeholder|default:'Escribe tu consulta...' }}" onkeydown="if(event.key==='Enter'){event.preventDefault(); enviarMensajeChat();}">
+                <button class="btn btn-uclacode" type="button" onclick="enviarMensajeChat()"><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante para abrir/cerrar -->
+    <button class="chat-toggle-btn" onclick="toggleChat()" id="chatToggleBtn" title="Abrir Asistente IA">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+</div>

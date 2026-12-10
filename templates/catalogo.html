@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UCLACODE - Catálogo de Cursos{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_public.html' with live_search=True show_session_toggle=True %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5 py-3">
+        <!-- ENCABEZADO Y FILTROS DEL CATÁLOGO -->
+        <div class="row align-items-end mb-4 gy-3">
+            <div class="col-lg-7">
+                <span class="badge badge-uclacode mb-2">Catálogo Académico</span>
+                <h1 class="fw-bold text-white mb-2">Cursos Disponibles</h1>
+                <p class="text-muted-custom mb-0">Explora todos los cursos de programación, lógica y estructuras con práctica guiada y simulacros evaluados por IA.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end" id="filtroNiveles">
+                    <button type="button" class="btn btn-uclacode btn-sm px-3" data-nivel="todos" onclick="seleccionarNivel('todos', this)">Todos</button>
+                    <button type="button" class="btn btn-outline-uclacode btn-sm px-3" data-nivel="Principiante" onclick="seleccionarNivel('Principiante', this)">Principiante</button>
+                    <button type="button" class="btn btn-outline-uclacode btn-sm px-3" data-nivel="Intermedio" onclick="seleccionarNivel('Intermedio', this)">Intermedio</button>
+                    <button type="button" class="btn btn-outline-uclacode btn-sm px-3" data-nivel="Avanzado" onclick="seleccionarNivel('Avanzado', this)">Avanzado</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID DE CURSOS DEL CATÁLOGO -->
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="gridCatalogoCursos">
+            {% if cursos %}
+                {% for curso in cursos %}
+                    {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel=curso.nivel badge=curso.nivel precio=curso.precio titulo=curso.titulo descripcion=curso.descripcion %}
+                {% endfor %}
+            {% else %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Principiante" badge="Fundamentos" precio="15.00" precio_num=15 titulo="Programación I: Lógica y Algoritmos" keywords="programación i lógica y algoritmos fundamentos" descripcion="Domina las bases lógicas, condicionales y ciclos para resolver cualquier problema." %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Intermedio" badge="Intermedio" precio="18.00" precio_num=18 titulo="Programación Orientada a Objetos" keywords="programación orientada a objetos poo clases herencia polimorfismo" descripcion="Aprende clases, objetos, herencia y polimorfismo aplicado con ejemplos prácticos." %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Avanzado" badge="Avanzado" precio="20.00" precio_num=20 titulo="Estructuras de Datos y Punteros" keywords="estructuras de datos y punteros memoria dinámica listas pilas colas" descripcion="Gestiona memoria dinámica y estructuras complejas con eficiencia." %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Intermedio" badge="Datos" precio="18.00" precio_num=18 titulo="Bases de Datos Relacionales y SQL" keywords="bases de datos relacionales sql modelado consultas" descripcion="Diseña esquemas normalizados, relaciones y consultas eficientes para tus proyectos." %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Principiante" badge="Web" precio="15.00" precio_num=15 titulo="Desarrollo Web con HTML, CSS y Bootstrap" keywords="introducción a desarrollo web html css bootstrap" descripcion="Construye interfaces responsivas y modernas cuidando la estructura y el estilo." %}
+                {% include 'partials/curso_card.html' with filterable=True show_price=True show_add_cart=True nivel="Avanzado" badge="Algoritmia" precio="20.00" precio_num=20 titulo="Análisis de Algoritmos y Recursividad" keywords="análisis de algoritmos complejidad big o recursividad" descripcion="Evalúa complejidad temporal y espacial, recursión y estrategias de resolución." %}
+            {% endif %}
+        </div>
+
+        <!-- Mensaje si no hay coincidencias -->
+        <div id="sinResultadosCatalogo" class="card card-curso p-5 text-center mt-4 d-none">
+            <i class="bi bi-search fs-2 text-info mb-2"></i>
+            <h5 class="text-white fw-bold">No se encontraron cursos con ese criterio</h5>
+            <p class="text-muted-custom small mb-0">Prueba con otro término de búsqueda o selecciona "Todos" en los niveles.</p>
+        </div>
+    </main>
+{% endblock %}
+
+{% block footer %}
+    {% include 'partials/footer.html' %}
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/cart_widget.html' %}
+    {% include 'partials/modal_pago_movil.html' %}
+    {% include 'partials/auth_sidebar.html' %}
+    {% include 'partials/chatbot_widget.html' %}
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script>
+        let nivelSeleccionado = 'todos';
+
+        function seleccionarNivel(nivel, boton) {
+            nivelSeleccionado = nivel;
+            document.querySelectorAll('#filtroNiveles button').forEach(btn => {
+                btn.classList.remove('btn-uclacode');
+                btn.classList.add('btn-outline-uclacode');
+            });
+            boton.classList.remove('btn-outline-uclacode');
+            boton.classList.add('btn-uclacode');
+            filtrarCatalogo();
+        }
+
+        function filtrarCatalogo() {
+            const texto = (document.getElementById('navbarSearchInput').value || '').toLowerCase().trim();
+            const tarjetas = document.querySelectorAll('.curso-card-item');
+            let visibles = 0;
+
+            tarjetas.forEach(card => {
+                const nivelCard = card.getAttribute('data-nivel');
+                const tituloCard = (card.getAttribute('data-titulo') || '').toLowerCase();
+                const coincideNivel = (nivelSeleccionado === 'todos') || (nivelCard === nivelSeleccionado);
+                const coincideTexto = texto === '' || tituloCard.includes(texto);
+
+                if (coincideNivel && coincideTexto) {
+                    card.classList.remove('d-none');
+                    visibles++;
+                } else {
+                    card.classList.add('d-none');
+                }
+            });
+
+            const sinResultados = document.getElementById('sinResultadosCatalogo');
+            if (visibles === 0) {
+                sinResultados.classList.remove('d-none');
+            } else {
+                sinResultados.classList.add('d-none');
+            }
+        }
+    </script>
+{% endblock %}

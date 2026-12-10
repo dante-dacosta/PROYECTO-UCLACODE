@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Aprende Programación y Supera tus Exámenes{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_public.html' %}
+{% endblock %}
+
+{% block content %}
+    <!-- SECCIÓN HERO (PRINCIPAL) -->
+    <header class="container my-5 py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="badge badge-uclacode mb-3">Plataforma Educativa Universitaria</span>
+                <h1 class="display-4 fw-bold text-white mb-3">Domina la programación y aprueba tus exámenes</h1>
+                <p class="lead text-muted-custom mb-4">Aprende con explicaciones claras, resuelve prácticas en un editor de código integrado y prepárate con simulacros de examen evaluados por IA.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-uclacode btn-lg px-4" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Empezar ahora</a>
+                    <a href="{% url 'catalogo' %}" class="btn btn-outline-uclacode btn-lg px-4">Ver Cursos</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card p-4 hero-card border border-secondary text-center">
+                    <div class="py-5">
+                        <i class="bi bi-laptop display-1 text-info mb-3"></i>
+                        <h4 class="text-white fw-bold">UCLACODE</h4>
+                        <p class="text-muted-custom small mb-0">Tu espacio centralizado para el éxito académico en programación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE CARACTERÍSTICAS -->
+    <section id="caracteristicas" class="container my-5 py-4 border-top border-secondary">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">¿Por qué elegir UCLACODE?</h2>
+            <p class="text-muted-custom">Diseñado por estudiantes para optimizar el aprendizaje universitario.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-cpu"></i></div>
+                    <h5 class="fw-bold text-white">Evaluación con IA</h5>
+                    <p class="text-muted-custom small">Recibe calificaciones y retroalimentación constructiva inmediata en tus códigos y simulacros de examen.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-code-square"></i></div>
+                    <h5 class="fw-bold text-white">Editor Integrado</h5>
+                    <p class="text-muted-custom small">Escribe y prueba soluciones directamente en la plataforma bajo condiciones de tiempo real.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-chat-dots"></i></div>
+                    <h5 class="fw-bold text-white">Tutor Inteligente</h5>
+                    <p class="text-muted-custom small">Un asistente virtual disponible 24/7 en la esquina inferior para guiarte en tus dudas y catálogos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DESTACADO DE CURSOS -->
+    <section id="cursos" class="container my-5 py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-white mb-0">Cursos Disponibles</h3>
+            <a href="{% url 'catalogo' %}" class="text-info text-decoration-none small">Ver todos <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% if cursos %}
+                {% for curso in cursos|slice:":3" %}
+                    {% include 'partials/curso_card.html' with titulo=curso.titulo descripcion=curso.descripcion nivel=curso.nivel %}
+                {% endfor %}
+            {% else %}
+                {% include 'partials/curso_card.html' with badge="Fundamentos" titulo="Programación I: Lógica y Algoritmos" descripcion="Domina las bases lógicas, condicionales y ciclos para resolver cualquier problema." %}
+                {% include 'partials/curso_card.html' with badge="Intermedio" titulo="Programación Orientada a Objetos" descripcion="Aprende clases, objetos, herencia y polimorfismo aplicado con ejemplos prácticos." %}
+                {% include 'partials/curso_card.html' with badge="Avanzado" titulo="Estructuras de Datos y Punteros" descripcion="Gestiona memoria dinámica y estructuras complejas con eficiencia." %}
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
+
+{% block footer %}
+    {% include 'partials/footer.html' %}
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/auth_sidebar.html' %}
+    {% include 'partials/chatbot_widget.html' %}
+{% endblock %}

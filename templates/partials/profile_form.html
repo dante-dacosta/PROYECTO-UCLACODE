@@ -1,0 +1,49 @@
+<div class="card card-curso p-4 p-md-5 {{ card_margin|default:'' }}">
+    <form method="post" enctype="multipart/form-data" onsubmit="event.preventDefault(); alert('{{ success_msg|default:'Cambios del perfil guardados correctamente.' }}');">
+        {% csrf_token %}
+
+        <!-- Foto de perfil + cambio de imagen -->
+        <div class="d-flex flex-column flex-sm-row align-items-center gap-4 pb-4 mb-4 border-bottom border-secondary">
+            <img id="previewFotoPerfil" src="{{ avatar_url|default:'https://via.placeholder.com/96' }}" alt="Foto de perfil" class="rounded-circle border border-info" style="width: 96px; height: 96px; object-fit: cover;">
+            <div class="text-center text-sm-start">
+                <h6 class="text-white fw-bold mb-1">Foto de perfil</h6>
+                <p class="text-muted-custom small mb-2">JPG, PNG o WEBP. Máximo 2 MB.</p>
+                <label for="inputFotoPerfil" class="btn btn-outline-uclacode btn-sm px-3">
+                    <i class="bi bi-camera me-1"></i> Cambiar foto
+                </label>
+                <input type="file" name="avatar" id="inputFotoPerfil" class="d-none" accept="image/*" onchange="previsualizarFoto(event)">
+            </div>
+        </div>
+
+        <!-- Nombre en el sitio -->
+        <div class="mb-3">
+            <label for="nombreSitio" class="form-label text-muted-custom small">Nombre en el sitio</label>
+            <input type="text" name="username" id="nombreSitio" class="form-control bg-dark text-white border-secondary" value="{{ default_name }}" required>
+        </div>
+
+        <!-- Correo -->
+        <div class="mb-3">
+            <label for="correoUsuario" class="form-label text-muted-custom small">Correo electrónico</label>
+            <input type="email" name="email" id="correoUsuario" class="form-control bg-dark text-white border-secondary" value="{{ default_email }}" required>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+                <label for="nuevaPassword" class="form-label text-muted-custom small">Nueva contraseña</label>
+                <input type="password" name="new_password1" id="nuevaPassword" class="form-control bg-dark text-white border-secondary" placeholder="••••••••">
+            </div>
+            <div class="col-sm-6">
+                <label for="confirmarPassword" class="form-label text-muted-custom small">Confirmar contraseña</label>
+                <input type="password" name="new_password2" id="confirmarPassword" class="form-control bg-dark text-white border-secondary" placeholder="••••••••">
+            </div>
+        </div>
+
+        <!-- Guardar cambios -->
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-uclacode px-4 py-2">
+                <i class="bi bi-check2 me-1"></i> Guardar cambios
+            </button>
+        </div>
+    </form>
+</div>

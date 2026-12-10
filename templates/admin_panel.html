@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Panel de Administración{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_admin.html' with active_nav='reportes' %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+
+        <!-- SECCIÓN DE REPORTES Y MÉTRICAS -->
+        <section id="reportes" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-white mb-0"><i class="bi bi-graph-up-arrow text-info me-2"></i>Reportes de Rendimiento y Uso</h3>
+                <button class="btn btn-outline-uclacode btn-sm"><i class="bi bi-stars me-1"></i> Generar Análisis con IA</button>
+            </div>
+
+            <!-- Fila superior: 2 Gráficos de Columnas -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-6">
+                    <div class="card banner-destacado p-4 h-100">
+                        <h5 class="fw-bold text-white mb-1">Cursos Más Vendidos</h5>
+                        <p class="text-muted-custom small mb-3">Total de inscripciones aprobadas por curso</p>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="chartMasVendidos"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card banner-destacado p-4 h-100">
+                        <h5 class="fw-bold text-white mb-1">Completación Promedio (%)</h5>
+                        <p class="text-muted-custom small mb-3">Porcentaje promedio de avance de los estudiantes</p>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="chartCompletacion"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila inferior: Gráfico de Líneas (Uso de IA) -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card banner-destacado p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-white mb-1">Consumo y Uso de Inteligencia Artificial</h5>
+                                <p class="text-muted-custom small mb-0">Peticiones mensuales desglosadas por módulo (Chatbot, Corrección de Exámenes y Reportes)</p>
+                            </div>
+                            <span class="badge badge-uclacode">Últimos 6 meses</span>
+                        </div>
+                        <div style="position: relative; height: 280px;">
+                            <canvas id="chartUsoIA"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTADO DE PAGOS PENDIENTES POR VERIFICAR -->
+        <section id="pagos">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0"><i class="bi bi-wallet2 text-info me-2"></i>Pagos Pendientes por Verificar</h4>
+                <span class="badge bg-warning text-dark fw-bold">{{ pagos_pendientes|length|default:"3" }} pendientes</span>
+            </div>
+
+            <div class="card banner-destacado overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: var(--uclacode-card);">
+                        <thead class="border-bottom border-secondary text-muted-custom small">
+                            <tr>
+                                <th class="ps-4 py-3">Estudiante</th>
+                                <th class="py-3">Curso Solicitado</th>
+                                <th class="py-3">Método</th>
+                                <th class="py-3">Fecha de Pago</th>
+                                <th class="py-3">Monto</th>
+                                <th class="text-end pe-4 py-3">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="border-top-0">
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">Carlos Mendoza</td>
+                                <td class="text-muted-custom">Programación I: Lógica y Algoritmos</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Pago Móvil</span></td>
+                                <td class="text-muted-custom small">17/11/2026 - 09:45 AM</td>
+                                <td class="text-white fw-bold">$15.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('Carlos Mendoza', 'Programación I: Lógica y Algoritmos', '17/11/2026 - 09:45 AM', '$15.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Captura+Pago+Movil+Ref+8492')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">María Fernanda Rojas</td>
+                                <td class="text-muted-custom">Estructuras de Datos y Punteros</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Zelle</span></td>
+                                <td class="text-muted-custom small">16/11/2026 - 06:20 PM</td>
+                                <td class="text-white fw-bold">$20.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('María Fernanda Rojas', 'Estructuras de Datos y Punteros', '16/11/2026 - 06:20 PM', '$20.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Comprobante+Zelle+Confirmacion')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">Luis Alejandro Pérez</td>
+                                <td class="text-muted-custom">Programación Orientada a Objetos</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Transferencia</span></td>
+                                <td class="text-muted-custom small">16/11/2026 - 02:10 PM</td>
+                                <td class="text-white fw-bold">$18.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('Luis Alejandro Pérez', 'Programación Orientada a Objetos', '16/11/2026 - 02:10 PM', '$18.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Capture+Transferencia+Bancaria')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/modals/modal_verificar_pago.html' %}
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Chart.js CDN para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function cargarDatosPago(estudiante, curso, fecha, monto, urlImagen) {
+            document.getElementById('modalEstudiante').textContent = estudiante;
+            document.getElementById('modalCurso').textContent = curso;
+            document.getElementById('modalFecha').textContent = fecha;
+            document.getElementById('modalMonto').textContent = monto;
+            document.getElementById('modalCapturaImg').src = urlImagen;
+        }
+
+        Chart.defaults.color = '#8b949e';
+        Chart.defaults.borderColor = '#30363d';
+
+        new Chart(document.getElementById('chartMasVendidos'), {
+            type: 'bar',
+            data: {
+                labels: ['Prog. I', 'POO', 'Est. Datos', 'Bases de Datos', 'APIs IA'],
+                datasets: [{
+                    label: 'Estudiantes Inscritos',
+                    data: [65, 48, 42, 30, 25],
+                    backgroundColor: '#00b4d8',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        new Chart(document.getElementById('chartCompletacion'), {
+            type: 'bar',
+            data: {
+                labels: ['Prog. I', 'POO', 'Est. Datos', 'Bases de Datos', 'APIs IA'],
+                datasets: [{
+                    label: 'Completación (%)',
+                    data: [82, 64, 55, 71, 40],
+                    backgroundColor: 'rgba(0, 180, 216, 0.7)',
+                    borderColor: '#00b4d8',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('chartUsoIA'), {
+            type: 'line',
+            data: {
+                labels: ['Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'],
+                datasets: [
+                    {
+                        label: 'Consultas Chatbot',
+                        data: [120, 190, 240, 310, 420, 510],
+                        borderColor: '#00b4d8',
+                        backgroundColor: 'rgba(0, 180, 216, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Corrección de Exámenes',
+                        data: [45, 80, 110, 160, 210, 290],
+                        borderColor: '#2ea043',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Generación de Reportes',
+                        data: [10, 15, 18, 25, 30, 42],
+                        borderColor: '#d29922',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { labels: { color: '#f0f6fc' } } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+{% endblock %}

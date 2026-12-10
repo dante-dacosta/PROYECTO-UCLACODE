@@ -1,0 +1,42 @@
+<!-- MODAL DE DETALLES DEL ESTUDIANTE -->
+<div class="modal fade" id="modalDetallesEstudiante" tabindex="-1" aria-labelledby="modalDetallesLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white" id="modalDetallesLabel">
+                    <i class="bi bi-person-badge text-info me-2"></i>Detalles del Estudiante
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <!-- Información General -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark p-3 border border-secondary h-100">
+                            <h6 class="text-white fw-bold mb-3"><i class="bi bi-info-circle text-info me-1"></i> Información Personal</h6>
+                            <p class="mb-2 small"><span class="text-muted-custom">Nombre Completo:</span><br><strong class="text-white" id="detNombre">--</strong></p>
+                            <p class="mb-2 small"><span class="text-muted-custom">Correo Institucional:</span><br><strong class="text-white" id="detCorreo">--</strong></p>
+                            <p class="mb-2 small"><span class="text-muted-custom">Última Actividad:</span><br><strong class="text-white" id="detActividad">--</strong></p>
+                            <p class="mb-0 small"><span class="text-muted-custom">Estado de Cuenta:</span><br><span class="badge bg-success" id="detEstado">Activo</span></p>
+                        </div>
+                    </div>
+                    <!-- Resumen Académico -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark p-3 border border-secondary h-100">
+                            <h6 class="text-white fw-bold mb-3"><i class="bi bi-journal-check text-info me-1"></i> Resumen Académico</h6>
+                            <p class="mb-2 small"><span class="text-muted-custom">Cursos Inscritos:</span><br><strong class="text-white" id="detCursosInscritos">--</strong></p>
+                            <p class="mb-2 small"><span class="text-muted-custom">Listado de Cursos:</span><br><span class="text-info" id="detListaCursos">--</span></p>
+                            <p class="mb-0 small"><span class="text-muted-custom">Progreso General Promedio:</span><br><strong class="text-white" id="detProgreso">--</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-danger btn-sm" data-bs-dismiss="modal" onclick="ejecutarSuspensionModal()">
+                    <i class="bi bi-slash-circle me-1"></i> Suspender Cuenta
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

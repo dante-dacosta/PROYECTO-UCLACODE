@@ -1,0 +1,12 @@
+<li class="nav-item dropdown {% if extra_margin %}ms-3{% endif %}">
+    <a class="nav-link dropdown-toggle d-flex align-items-center text-white {% if active_nav == 'perfil' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown">
+        <img id="navbarAvatar" src="{{ avatar_url|default:'https://via.placeholder.com/35' }}" class="rounded-circle me-2 border border-info" alt="Avatar">
+        {{ display_name|default:"Estudiante" }}
+    </a>
+    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary">
+        <li><a class="dropdown-item {% if active_nav == 'perfil' %}active{% endif %}" href="{% url 'perfil_estudiante' %}">Mi Perfil</a></li>
+        <li><a class="dropdown-item" href="{% url 'index_log' %}">Mis Cursos</a></li>
+        <li><hr class="dropdown-divider border-secondary"></li>
+        <li><a class="dropdown-item text-danger" href="{% url 'index' %}">Cerrar Sesión</a></li>
+    </ul>
+</li>

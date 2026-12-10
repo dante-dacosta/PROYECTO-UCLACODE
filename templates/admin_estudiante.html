@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Gestión de Estudiantes{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_admin.html' with active_nav='estudiantes' %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+
+        <!-- Cabecera de la sección -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h3 class="fw-bold text-white mb-1"><i class="bi bi-people-fill text-info me-2"></i>Gestión de Estudiantes</h3>
+            </div>
+            <span class="badge badge-uclacode align-self-start align-self-md-auto p-2">Total Registrados: {{ estudiantes|length|default:"248" }}</span>
+        </div>
+
+        <!-- APARTADO DE BÚSQUEDA Y FILTROS -->
+        <div class="card banner-destacado p-4 mb-4">
+            <h5 class="fw-bold text-white mb-3 fs-6"><i class="bi bi-filter text-info me-1"></i> Filtrar y Buscar Estudiantes</h5>
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <label class="form-label text-muted-custom small">Buscar por Nombre o Correo</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-info"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control bg-white" id="inputBusqueda" placeholder="Ej. Carlos Mendoza o 1005.2233344">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <label class="form-label text-muted-custom small">Última Fecha de Actividad</label>
+                    <input type="date" class="form-control bg-white text-muted" id="inputFechaFiltro">
+                </div>
+                <div class="col-lg-3 d-flex align-items-end gap-2">
+                    <button class="btn btn-uclacode w-100" type="button"><i class="bi bi-funnel-fill me-1"></i> Aplicar Filtros</button>
+                    <button class="btn btn-outline-secondary text-white border-secondary" type="button" title="Limpiar filtros"><i class="bi bi-arrow-counterclockwise"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTADO DE ESTUDIANTES -->
+        <div class="card banner-destacado overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: var(--uclacode-card);">
+                    <thead class="border-bottom border-secondary text-muted-custom small">
+                        <tr>
+                            <th class="ps-4 py-3">Estudiante</th>
+                            <th class="py-3">Correo Institucional</th>
+                            <th class="py-3">Última Actividad</th>
+                            <th class="py-3">Estado</th>
+                            <th class="text-end pe-4 py-3">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Carlos Mendoza</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-019</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">17 Nov 2026, 09:45 AM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Carlos Mendoza', 'carlos.mendoza@ucla.edu.ve', '17 Nov 2026, 09:45 AM', 'Activo', 'Programación I, Estructuras de Datos', '3 Cursos', '85%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="confirmarSuspension('Carlos Mendoza')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">María Fernanda Rojas</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-042</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">16 Nov 2026, 06:20 PM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('María Fernanda Rojas', 'maria.rojas@ucla.edu.ve', '16 Nov 2026, 06:20 PM', 'Activo', 'Programación Orientada a Objetos', '2 Cursos', '60%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="confirmarSuspension('María Fernanda Rojas')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="border-secondary opacity-75">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-secondary" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Pedro José Gómez</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2023-118</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">02 Oct 2026, 11:15 AM</td>
+                            <td><span class="badge bg-danger bg-opacity-25 text-danger">Suspendido</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Pedro José Gómez', 'pedro.gomez@ucla.edu.ve', '02 Oct 2026, 11:15 AM', 'Suspendido', 'Bases de Datos I', '1 Curso', '20%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="alert('Cuenta reactivada con éxito.')">
+                                        <i class="bi bi-check-circle"></i> Reactivar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Luis Alejandro Pérez</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-091</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">15 Nov 2026, 04:10 PM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Luis Alejandro Pérez', 'luis.perez@ucla.edu.ve', '15 Nov 2026, 04:10 PM', 'Activo', 'Programación I', '1 Curso', '90%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="confirmarSuspension('Luis Alejandro Pérez')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/modals/modal_detalles_estudiante.html' %}
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        function cargarDetallesEstudiante(nombre, correo, actividad, estado, listaCursos, totalCursos, progreso) {
+            document.getElementById('detNombre').textContent = nombre;
+            document.getElementById('detCorreo').textContent = correo;
+            document.getElementById('detActividad').textContent = actividad;
+            document.getElementById('detEstado').textContent = estado;
+            document.getElementById('detListaCursos').textContent = listaCursos;
+            document.getElementById('detCursosInscritos').textContent = totalCursos;
+            document.getElementById('detProgreso').textContent = progreso;
+
+            const badgeEstado = document.getElementById('detEstado');
+            badgeEstado.className = (estado === 'Activo') ? 'badge bg-success' : 'badge bg-danger';
+        }
+
+        function confirmarSuspension(nombreEstudiante) {
+            if (confirm(`¿Estás seguro de que deseas suspender la cuenta del estudiante "${nombreEstudiante}"? No podrá acceder a los cursos hasta que sea reactivada.`)) {
+                alert(`La cuenta de ${nombreEstudiante} ha sido suspendida correctamente.`);
+            }
+        }
+
+        function ejecutarSuspensionModal() {
+            const nombre = document.getElementById('detNombre').textContent;
+            alert(`La cuenta de ${nombre} ha sido suspendida desde el panel de detalles.`);
+        }
+    </script>
+{% endblock %}

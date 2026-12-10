@@ -1,0 +1,66 @@
+<!-- SIDEPANEL DE INICIO DE SESIÓN / REGISTRO -->
+<div class="offcanvas offcanvas-end text-bg-dark border-start border-secondary" tabindex="-1" id="authSidebar" aria-labelledby="authSidebarLabel" style="background-color: var(--uclacode-card) !important;">
+    <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title text-white fw-bold" id="authSidebarLabel">
+            <i class="bi bi-code-square text-info"></i> Bienvenido a UCLACODE
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <!-- Pestañas de navegación interna (Tabs) para alternar entre Iniciar Sesión y Registrarse -->
+        <ul class="nav nav-pills nav-fill mb-4 bg-dark p-1 rounded border border-secondary" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active text-white" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginContent" type="button" role="tab">Iniciar Sesión</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link text-white" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerContent" type="button" role="tab">Registrarse</button>
+            </li>
+        </ul>
+
+        <!-- Contenido de las pestañas -->
+        <div class="tab-content" id="authTabsContent">
+
+            <!-- 1. FORMULARIO DE INICIO DE SESIÓN -->
+            <div class="tab-pane fade show active" id="loginContent" role="tabpanel">
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Correo Institucional</label>
+                        <input type="email" name="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Contraseña</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-uclacode w-100 py-2 mt-2">Entrar a mi cuenta</button>
+                </form>
+            </div>
+
+            <!-- 2. FORMULARIO DE REGISTRO -->
+            <div class="tab-pane fade" id="registerContent" role="tabpanel">
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Nombre Completo</label>
+                        <input type="text" name="username" class="form-control" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Correo Institucional</label>
+                        <input type="email" name="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Contraseña</label>
+                        <input type="password" name="password1" class="form-control" placeholder="Crea una contraseña segura" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Confirmación de contraseña</label>
+                        <input type="password" name="password2" class="form-control" placeholder="A ver si recuerdas tu contraseña" required>
+                    </div>
+                    <button type="submit" class="btn btn-uclacode w-100 py-2 mt-2">Crear cuenta nueva</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

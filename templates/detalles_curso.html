@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UCLACODE - Detalles del Curso{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/navbar_public.html' with show_session_toggle=True %}
+{% endblock %}
+
+{% block content %}
+    <main class="container my-5">
+
+        <!-- Migas de pan (Breadcrumb) -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'catalogo' %}" class="text-info text-decoration-none">Cursos</a></li>
+                <li class="breadcrumb-item text-muted-custom active" aria-current="page">{{ curso.titulo|default:"Programación I" }}</li>
+            </ol>
+        </nav>
+
+        <!-- Carta Principal del Curso -->
+        <section class="card banner-destacado p-4 p-md-5 mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge badge-uclacode mb-3">Fundamentos Universitarios</span>
+                    <h1 class="display-5 fw-bold text-white mb-3">{{ curso.titulo|default:"Programación I: Lógica y Algoritmos" }}</h1>
+                    <p class="lead text-muted-custom mb-4">{{ curso.descripcion|default:"Domina las bases lógicas, condicionales, ciclos y resolución de problemas computacionales orientados a superar tus evaluaciones académicas con éxito." }}</p>
+
+                    <div class="d-flex flex-wrap gap-4 text-muted-custom small mb-4">
+                        <div><i class="bi bi-calendar-event text-info me-1"></i> Publicado el: <span class="text-white">15 de Enero, 2026</span></div>
+                        <div><i class="bi bi-bar-chart-fill text-info me-1"></i> Nivel: <span class="text-white">{{ curso.nivel|default:"Principiante" }}</span></div>
+                        <div><i class="bi bi-person-badge text-info me-1"></i> Instructor: <span class="text-white">Prof. UCLACODE</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mt-4 mt-lg-0 text-center">
+                    <div class="card bg-dark border-secondary p-4">
+                        <h3 class="text-white fw-bold mb-2">Acceso al Curso</h3>
+                        <p class="text-info fw-bold fs-4 mb-2">${{ curso.precio|default:"15.00" }}</p>
+
+                        <!-- Bloque para usuario NO autenticado -->
+                        <div id="cursoAccesoGuest" class="{% if user.is_authenticated %}d-none{% endif %}">
+                            <p class="text-muted-custom small mb-4">Regístrate o inicia sesión para inscribirte y acceder a todo el material interactivo.</p>
+                            <button class="btn btn-uclacode w-100 py-2 mb-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Inscribirme ahora</button>
+                        </div>
+
+                        <!-- Bloque para usuario AUTENTICADO (añadir al carrito) -->
+                        <div id="cursoAccesoLoggedIn" class="{% if not user.is_authenticated %}d-none{% endif %}">
+                            <p class="text-muted-custom small mb-3">Agrega este curso a tu carrito y completa tu pago vía Pago Móvil.</p>
+                            <button class="btn btn-uclacode w-100 py-2 mb-2" type="button" onclick="agregarAlCarrito('{{ curso.titulo|default:'Programación I: Lógica y Algoritmos'|escapejs }}', {{ curso.precio|default:15 }})">
+                                <i class="bi bi-cart-plus me-1"></i> Añadir al carrito
+                            </button>
+                        </div>
+
+                        <span class="text-muted-custom small">¡Contenido 100% adaptado a la universidad! Accesible a un precio económico.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTADO DE MÓDULOS, LECCIONES Y SIMULACROS -->
+        <section>
+            <h3 class="fw-bold text-white mb-4"><i class="bi bi-journal-code text-info"></i> Temario del Curso</h3>
+
+            <div class="accordion" id="accordionModulos">
+                <!-- Módulo 1 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <span class="badge badge-uclacode me-3">Módulo 1</span> Introducción a la Lógica de Programación y Variables
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: ¿Qué es un algoritmo y cómo pensar como programador?</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">15 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: Variables, tipos de datos primitivos y operadores</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">25 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 3: Estructuras condicionales (If, Else, Switch)</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">30 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3 bg-opacity-50" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial I: Lógica y Condicionales</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <span class="badge badge-uclacode me-3">Módulo 2</span> Estructuras de Control y Repetición (Ciclos)
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: Ciclos repetitivos (While y Do-While)</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">20 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: El ciclo For y optimización de iteraciones</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">25 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial II: Ciclos y Bucles</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <span class="badge badge-uclacode me-3">Módulo 3</span> Arreglos, Vectores y Matrices
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: Almacenamiento en arreglos unidimensionales</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">30 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: Matrices y recorrido de tablas con bucles anidados</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">35 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial III: Arreglos y Matrices</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE COMENTARIOS DEL CURSO -->
+        {% include 'partials/comentarios_section.html' with section_id="comentariosCurso" section_title="Comentarios y Dudas sobre el Curso" section_subtitle="¿Tienes preguntas sobre el temario o ya cursaste esta materia? Deja tu comentario." placeholder_text="Escribe tu comentario o consulta sobre este curso..." list_id="listaComentariosCurso" counter_id="totalComentariosCurso" input_id="inputComentarioCurso" %}
+
+    </main>
+{% endblock %}
+
+{% block footer %}
+    {% include 'partials/footer.html' %}
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/cart_widget.html' %}
+    {% include 'partials/modal_pago_movil.html' %}
+    {% include 'partials/auth_sidebar.html' %}
+    {% include 'partials/chatbot_widget.html' with bot_greeting="¡Hola! ¿Tienes dudas sobre el contenido de este curso o sobre cómo registrarte? ¡Pregúntame!" %}
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

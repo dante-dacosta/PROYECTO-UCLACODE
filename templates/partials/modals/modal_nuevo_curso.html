@@ -1,0 +1,38 @@
+<!-- MODAL PARA CREAR NUEVO CURSO -->
+<div class="modal fade" id="modalNuevoCurso" tabindex="-1" aria-labelledby="modalNuevoCursoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white" id="modalNuevoCursoLabel">
+                    <i class="bi bi-plus-circle text-info me-2"></i>Crear Nuevo Curso
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" onsubmit="event.preventDefault(); alert('Curso creado (maqueta visual).'); bootstrap.Modal.getInstance(document.getElementById('modalNuevoCurso')).hide();">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Nombre del Curso</label>
+                        <input type="text" name="titulo" class="form-control" placeholder="Ej. Algorítmica Avanzada" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Nivel</label>
+                        <select name="nivel" class="form-select bg-dark text-white border-secondary">
+                            <option selected>Principiante</option>
+                            <option>Intermedio</option>
+                            <option>Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label text-muted-custom small">Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Describe brevemente el contenido del curso..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-uclacode btn-sm px-4">Guardar curso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<!-- MODAL PARA VERIFICAR DETALLES DEL PAGO -->
+<div class="modal fade" id="modalVerificarPago" tabindex="-1" aria-labelledby="modalVerificarPagoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white" id="modalVerificarPagoLabel">
+                    <i class="bi bi-receipt text-info me-2"></i>Verificación de Comprobante
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Información del Estudiante y Fecha -->
+                <div class="bg-dark p-3 rounded border border-secondary mb-3">
+                    <div class="row g-2 small">
+                        <div class="col-6">
+                            <span class="text-muted-custom d-block">Estudiante:</span>
+                            <strong class="text-white" id="modalEstudiante">--</strong>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted-custom d-block">Fecha del pago:</span>
+                            <strong class="text-white" id="modalFecha">--</strong>
+                        </div>
+                        <div class="col-8 mt-2">
+                            <span class="text-muted-custom d-block">Curso:</span>
+                            <span class="text-info" id="modalCurso">--</span>
+                        </div>
+                        <div class="col-4 mt-2">
+                            <span class="text-muted-custom d-block">Monto:</span>
+                            <strong class="text-white" id="modalMonto">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Captura del Pago Adjunta -->
+                <p class="text-muted-custom small mb-2"><i class="bi bi-image me-1"></i> Captura adjunta:</p>
+                <div class="text-center bg-dark p-2 rounded border border-secondary">
+                    <img id="modalCapturaImg" src="" alt="Captura de pago" class="img-fluid rounded" style="max-height: 320px; object-fit: contain;">
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i> No recibido / Rechazar
+                </button>
+                <button type="button" class="btn btn-uclacode" data-bs-dismiss="modal">
+                    <i class="bi bi-check-circle-fill me-1"></i> Pago recibido (Aprobar)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

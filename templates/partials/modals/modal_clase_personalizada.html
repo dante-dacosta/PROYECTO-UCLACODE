@@ -1,0 +1,104 @@
+<!-- MODAL DE SOLICITUD DE CLASE PERSONALIZADA -->
+<div class="modal fade" id="modalClasePersonalizada" tabindex="-1" aria-labelledby="modalClasePersonalizadaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold text-white" id="modalClasePersonalizadaLabel">
+                    <i class="bi bi-calendar-check text-info me-2"></i>Solicitar Clase Personalizada
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form method="post" action="" id="formClasePersonalizada" onsubmit="enviarSolicitudClase(event)">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <!-- Campo: Tema de la clase -->
+                    <div class="mb-3">
+                        <label for="claseTemaInput" class="form-label text-white small fw-semibold">
+                            Tema de la clase personalizada
+                        </label>
+                        <input type="text"
+                               id="claseTemaInput"
+                               name="tema"
+                               class="form-control bg-dark text-white border-secondary"
+                               placeholder="Ej. Punteros y memoria dinámica, Recursividad, Diccionarios en Python..."
+                               required>
+                    </div>
+
+                    <!-- Campo: Dudas o preguntas sobre el tema -->
+                    <div class="mb-4">
+                        <label for="claseDudasInput" class="form-label text-white small fw-semibold">
+                            Describe tus dudas o preguntas sobre el tema
+                        </label>
+                        <textarea id="claseDudasInput"
+                                  name="dudas"
+                                  class="form-control bg-dark text-white border-secondary"
+                                  rows="3"
+                                  placeholder="Cuéntanos qué parte no terminas de entender, qué ejercicios te cuestan o qué necesitas reforzar para tu parcial..."
+                                  required></textarea>
+                    </div>
+
+                    <!-- Calendario de días disponibles -->
+                    <div class="mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <label class="form-label text-white small fw-semibold mb-0">
+                                <i class="bi bi-calendar3 text-info me-1"></i> Días disponibles para agendar la clase
+                            </label>
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50">Disponible</span>
+                                <span class="badge bg-info text-dark">Seleccionado</span>
+                                <span class="badge bg-secondary bg-opacity-25 text-muted-custom">No disponible</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-dark p-3 rounded border border-secondary">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <button type="button" class="btn btn-outline-secondary btn-sm text-white border-secondary" onclick="cambiarMesCalendario(-1)" aria-label="Mes anterior">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <strong class="text-white small text-capitalize" id="calendarioMesTitulo">Diciembre 2026</strong>
+                                <button type="button" class="btn btn-outline-secondary btn-sm text-white border-secondary" onclick="cambiarMesCalendario(1)" aria-label="Mes siguiente">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="calendar-grid mb-1">
+                                <div class="calendar-weekday">Lu</div>
+                                <div class="calendar-weekday">Ma</div>
+                                <div class="calendar-weekday">Mi</div>
+                                <div class="calendar-weekday">Ju</div>
+                                <div class="calendar-weekday">Vi</div>
+                                <div class="calendar-weekday">Sá</div>
+                                <div class="calendar-weekday">Do</div>
+                            </div>
+                            <div class="calendar-grid" id="calendarioDiasGrid"></div>
+
+                            <input type="hidden" name="fecha_agendada" id="claseFechaInput" required>
+                            <div class="mt-3 pt-2 border-top border-secondary d-flex justify-content-between align-items-center small">
+                                <span class="text-muted-custom">Fecha seleccionada:</span>
+                                <strong class="text-info" id="textoFechaSeleccionada">Ningún día seleccionado</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Disclaimer sobre fluctuaciones eléctricas -->
+                    <div class="alert bg-dark border border-warning border-opacity-50 text-muted-custom small mb-0 d-flex align-items-start gap-2" role="alert">
+                        <i class="bi bi-lightning-charge-fill text-warning fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong class="text-warning">Aviso importante:</strong> El día acordado para la clase personalizada puede verse afectado por fluctuaciones o fallas en el servicio de electricidad. En caso de presentarse algún inconveniente eléctrico, la clase será reprogramada sin costo adicional.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm px-3" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-uclacode btn-sm px-4">
+                        <i class="bi bi-calendar2-check me-1"></i> Agendar clase
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

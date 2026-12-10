@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container px-4">
+        <a class="navbar-brand" href="{% url 'index' %}">
+            <i class="bi bi-code-slash"></i> UCLACODE
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublic">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarPublic">
+            <form class="d-flex mx-auto my-2 my-lg-0 w-50" action="{% url 'catalogo' %}" method="get" {% if live_search %}onsubmit="event.preventDefault(); filtrarCatalogo();"{% endif %}>
+                <input id="navbarSearchInput" name="q" class="form-control form-control-sm me-2 bg-white" type="search" placeholder="¿Qué concepto de programación quieres aprender hoy?" aria-label="Search" {% if live_search %}oninput="filtrarCatalogo()"{% endif %}>
+                <button class="btn btn-outline-uclacode" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Controles cuando NO ha iniciado sesión -->
+            <div class="{% if user.is_authenticated %}d-none{% else %}d-flex{% endif %} align-items-center gap-3" id="authButtonsGuest">
+                <button class="btn btn-link text-white text-decoration-none small p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('login')">Iniciar Sesión</button>
+                <button class="btn btn-uclacode btn-sm px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Registrarse</button>
+            </div>
+
+            <!-- Controles cuando SÍ ha iniciado sesión -->
+            <div class="{% if user.is_authenticated %}d-flex{% else %}d-none{% endif %} align-items-center gap-3" id="authButtonsLoggedIn">
+                <a href="{% url 'index_log' %}" class="text-white text-decoration-none small">Mis Cursos</a>
+                <span class="badge badge-uclacode"><i class="bi bi-person-check me-1"></i> {{ user.username|default:"Estudiante" }}</span>
+            </div>
+
+            {% if show_session_toggle %}
+            <!-- Botón auxiliar para alternar estado de sesión en la maqueta -->
+            <button type="button" class="btn btn-outline-secondary btn-sm ms-lg-3 text-white border-secondary" id="btnToggleSession" onclick="toggleSessionState()">
+                Simular Sesión: OFF
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</nav>

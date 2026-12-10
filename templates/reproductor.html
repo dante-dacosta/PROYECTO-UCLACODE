@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}UCLACODE - Reproductor de Clase{% endblock %}
+
+{% block body_class %}bg-dark text-light{% endblock %}
+
+{% block navbar %}
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom border-secondary">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center">
+                <a href="{% url 'index_log' %}" class="btn btn-outline-secondary btn-sm me-3 text-white border-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver a Mis Cursos
+                </a>
+                <span class="navbar-brand mb-0 h1 text-white">
+                    <i class="bi bi-code-slash text-info"></i> UCLACODE <span class="text-muted-custom fs-6">| {{ curso.titulo|default:"Programación I" }}</span>
+                </span>
+            </div>
+
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                {% include 'partials/user_dropdown.html' with display_name="Estudiante UCLA" %}
+            </ul>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid my-4 px-4">
+        <div class="row g-4">
+
+            <!-- COLUMNA IZQUIERDA: VIDEO, APUNTES Y CUESTIONARIO -->
+            <div class="col-lg-8">
+
+                <!-- Reproductor de Video -->
+                <div class="card bg-black border border-secondary mb-4 overflow-hidden rounded shadow-sm">
+                    <div class="ratio ratio-16x9 bg-dark d-flex align-items-center justify-content-center">
+                        <div class="text-center">
+                            <i class="bi bi-play-circle-fill display-1 text-info cursor-pointer"></i>
+                            <p class="text-muted-custom mt-2 small">Reproduciendo: {{ leccion.titulo|default:"Lección 3 - Listas, Tuplas y Diccionarios en Python" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Título y Apuntes de la Lección -->
+                <div class="card banner-destacado p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge badge-uclacode">Módulo 2 • Lección 3 de 8</span>
+                    </div>
+                    <h2 class="fw-bold text-white mb-3">Estructuras de Datos: Listas y Diccionarios</h2>
+                    <p class="text-muted-custom mb-4">
+                        En esta lección exploramos cómo agrupar y manipular múltiples valores en Python utilizando estructuras de datos nativas y eficientes para resolver problemas lógicos universitarios.
+                    </p>
+                    <hr class="border-secondary">
+                    <h5 class="text-white fw-bold mt-3 mb-2"><i class="bi bi-journal-text text-info"></i> Apuntes Clave (Python)</h5>
+                    <ul class="text-muted-custom small ps-3">
+                        <li class="mb-2">Las <b>listas</b> son mutables y se definen con corchetes: <code>mi_lista = [1, 2, "Python"]</code>.</li>
+                        <li class="mb-2">Los <b>diccionarios</b> almacenan datos en pares de clave-valor utilizando llaves: <code>estudiante = {"nombre": "Ana", "edad": 20}</code>.</li>
+                        <li>Las <b>tuplas</b> son inmutables (no se pueden modificar tras crearse) y usan paréntesis: <code>coordenadas = (10.0, 69.3)</code>.</li>
+                    </ul>
+                </div>
+
+                <!-- CUESTIONARIO DE REFUERZO -->
+                <div class="card banner-destacado p-4 border border-info">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-patch-question-fill text-info fs-3 me-2"></i>
+                        <div>
+                            <h4 class="fw-bold text-white mb-0">Cuestionario de Repaso (Python)</h4>
+                            <p class="text-muted-custom small mb-0">Pon a prueba tu comprensión sobre las estructuras de datos vistas.</p>
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <!-- Pregunta 1 -->
+                        <div class="mb-4 bg-dark p-3 rounded border border-secondary">
+                            <p class="fw-bold text-white mb-2">1. ¿Cuál de las siguientes estructuras de datos en Python es <b>inmutable</b>?</p>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="p1" id="p1_opt1">
+                                <label class="form-check-label text-muted-custom small" for="p1_opt1">A) Las Listas <code>[]</code></label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="p1" id="p1_opt2">
+                                <label class="form-check-label text-muted-custom small" for="p1_opt2">B) Las Tuplas <code>()</code></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="p1" id="p1_opt3">
+                                <label class="form-check-label text-muted-custom small" for="p1_opt3">C) Los Diccionarios <code>{}</code></label>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="mb-4 bg-dark p-3 rounded border border-secondary">
+                            <p class="fw-bold text-white mb-2">2. ¿Cómo se accede al valor asociado a la clave `"nombre"` en un diccionario llamado <code>usuario</code>?</p>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="p2" id="p2_opt1">
+                                <label class="form-check-label text-muted-custom small" for="p2_opt1">A) <code>usuario.nombre</code></label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="p2" id="p2_opt2">
+                                <label class="form-check-label text-muted-custom small" for="p2_opt2">B) <code>usuario["nombre"]</code></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="p2" id="p2_opt3">
+                                <label class="form-check-label text-muted-custom small" for="p2_opt3">C) <code>usuario.get_val(0)</code></label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-uclacode px-4 py-2">Enviar respuestas y verificar</button>
+                    </form>
+                </div>
+
+                <!-- SECCIÓN DE COMENTARIOS DE LA LECCIÓN -->
+                {% include 'partials/comentarios_section.html' with section_id="comentariosLeccion" section_title="Comentarios de la Lección" section_subtitle="Pregunta tus dudas sobre esta clase o comparte tips con otros estudiantes." placeholder_text="Escribe tu duda o comentario sobre esta lección..." list_id="listaComentariosLeccion" counter_id="totalComentariosLeccion" input_id="inputComentarioLeccion" sample_comment_1="¿Alguien más notó que si intentas modificar una tupla Python lanza TypeError? Eso me aclaró la diferencia." sample_comment_2="Excelente clase, los ejemplos de diccionarios quedaron súper claros para el taller." %}
+
+            </div>
+
+            <!-- COLUMNA DERECHA: SIDEBAR DE CONTENIDO DEL CURSO -->
+            <div class="col-lg-4">
+                <div class="card banner-destacado p-3 sticky-top" style="top: 80px;">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-list-nested text-info"></i> Temario: Python</h5>
+
+                    <div class="accordion accordion-flush" id="sidebarAccordion">
+                        <!-- Módulo 1 -->
+                        <div class="accordion-item bg-dark text-white border-secondary">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-white fw-bold shadow-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sideMod1">
+                                    Módulo 1: Sintaxis y Tipos Básicos
+                                </button>
+                            </h2>
+                            <div id="sideMod1" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
+                                <div class="accordion-body px-0 py-2">
+                                    <div class="list-group list-group-flush small">
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-muted-custom border-secondary py-2">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i> 1. Instalación y entorno
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-muted-custom border-secondary py-2">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i> 2. Variables y operaciones
+                                        </a>
+                                        <a href="{% url 'examen_simulacro' %}" class="list-group-item list-group-item-action bg-dark text-warning border-secondary py-2 mt-1 rounded">
+                                            <i class="bi bi-award-fill me-2"></i> 🎯 Simulacro Parcial I
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 2 -->
+                        <div class="accordion-item bg-dark text-white border-secondary mt-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#sideMod2">
+                                    Módulo 2: Estructuras de Datos
+                                </button>
+                            </h2>
+                            <div id="sideMod2" class="accordion-collapse collapse show" data-bs-parent="#sidebarAccordion">
+                                <div class="accordion-body px-0 py-2">
+                                    <div class="list-group list-group-flush small">
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-muted-custom border-secondary py-2">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i> 1. Introducción a colecciones
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-muted-custom border-secondary py-2">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i> 2. Métodos de listas
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-info fw-bold border-secondary py-2 border-start border-4 border-info">
+                                            <i class="bi bi-play-fill me-2"></i> 3. Listas, Tuplas y Diccionarios
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action bg-dark text-muted-custom border-secondary py-2">
+                                            <i class="bi bi-circle me-2"></i> 4. Comprensión de listas
+                                        </a>
+                                        <a href="{% url 'examen_simulacro' %}" class="list-group-item list-group-item-action bg-dark text-warning border-secondary py-2 mt-2 rounded">
+                                            <i class="bi bi-award-fill me-2"></i> 🎯 Simulacro Parcial II (Evaluación IA)
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block widgets %}
+    {% include 'partials/chatbot_widget.html' with bot_greeting="¡Hola! ¿Tienes dudas sobre diccionarios o listas en Python? ¡Pregúntame lo que necesites!" %}
+{% endblock %}
