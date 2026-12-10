@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Detalles del Curso</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR PÚBLICA / SESIÓN -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container px-4">
+            <a class="navbar-brand" href="./index.html">
+                <i class="bi bi-code-slash"></i> UCLACODE
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublic">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarPublic">
+                <form class="d-flex mx-auto my-2 my-lg-0 w-50">
+                    <input class="form-control form-control-sm me-2 bg-white" type="search" placeholder="¿Qué concepto de programación quieres aprender hoy?" aria-label="Search">
+                    <button class="btn btn-outline-uclacode" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+
+                <!-- Controles cuando NO ha iniciado sesión -->
+                <div class="d-flex align-items-center gap-3" id="authButtonsGuest">
+                    <button class="btn btn-link text-white text-decoration-none small p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('login')">Iniciar Sesión</button>
+                    <button class="btn btn-uclacode btn-sm px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Registrarse</button>
+                </div>
+
+                <!-- Controles cuando SÍ ha iniciado sesión -->
+                <div class="d-none align-items-center gap-3" id="authButtonsLoggedIn">
+                    <a href="./index-log.html" class="text-white text-decoration-none small">Mis Cursos</a>
+                    <span class="badge badge-uclacode"><i class="bi bi-person-check me-1"></i> Estudiante</span>
+                </div>
+
+                <!-- Botón auxiliar para alternar estado de sesión en la maqueta -->
+                <button type="button" class="btn btn-outline-secondary btn-sm ms-lg-3 text-white border-secondary" id="btnToggleSession" onclick="toggleSessionState()">
+                    Simular Sesión: ON
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. CONTENIDO PRINCIPAL: DETALLES DEL CURSO -->
+    <main class="container my-5">
+        
+        <!-- Migas de pan (Breadcrumb) -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="./catalogo.html" class="text-info text-decoration-none">Cursos</a></li>
+                <li class="breadcrumb-item text-muted-custom active" aria-current="page">Programación I</li>
+            </ol>
+        </nav>
+
+        <!-- Carta Principal del Curso -->
+        <section class="card banner-destacado p-4 p-md-5 mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge badge-uclacode mb-3">Fundamentos Universitarios</span>
+                    <h1 class="display-5 fw-bold text-white mb-3">Programación I: Lógica y Algoritmos</h1>
+                    <p class="lead text-muted-custom mb-4">Domina las bases lógicas, condicionales, ciclos y resolución de problemas computacionales orientados a superar tus evaluaciones académicas con éxito.</p>
+                    
+                    <!-- Metadatos solicitados: Fecha de publicación y Nivel -->
+                    <div class="d-flex flex-wrap gap-4 text-muted-custom small mb-4">
+                        <div><i class="bi bi-calendar-event text-info me-1"></i> Publicado el: <span class="text-white">15 de Enero, 2026</span></div>
+                        <div><i class="bi bi-bar-chart-fill text-info me-1"></i> Nivel: <span class="text-white">Principiante</span></div>
+                        <div><i class="bi bi-person-badge text-info me-1"></i> Instructor: <span class="text-white">Prof. UCLACODE</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mt-4 mt-lg-0 text-center">
+                    <div class="card bg-dark border-secondary p-4">
+                        <h3 class="text-white fw-bold mb-2">Acceso al Curso</h3>
+                        <p class="text-info fw-bold fs-4 mb-2">$15.00</p>
+
+                        <!-- Bloque para usuario NO autenticado -->
+                        <div id="cursoAccesoGuest">
+                            <p class="text-muted-custom small mb-4">Regístrate o inicia sesión para inscribirte y acceder a todo el material interactivo.</p>
+                            <button class="btn btn-uclacode w-100 py-2 mb-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Inscribirme ahora</button>
+                        </div>
+
+                        <!-- Bloque para usuario AUTENTICADO (añadir al carrito) -->
+                        <div id="cursoAccesoLoggedIn" class="d-none">
+                            <p class="text-muted-custom small mb-3">Agrega este curso a tu carrito y completa tu pago vía Pago Móvil.</p>
+                            <button class="btn btn-uclacode w-100 py-2 mb-2" type="button" onclick="agregarAlCarrito('Programación I: Lógica y Algoritmos', 15)">
+                                <i class="bi bi-cart-plus me-1"></i> Añadir al carrito
+                            </button>
+                        </div>
+
+                        <span class="text-muted-custom small">¡Contenido 100% adaptado a la universidad! Accesible a un precio economico.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LISTADO DE MÓDULOS, LECCIONES Y SIMULACROS -->
+        <section>
+            <h3 class="fw-bold text-white mb-4"><i class="bi bi-journal-code text-info"></i> Temario del Curso</h3>
+            
+            <div class="accordion" id="accordionModulos">
+                
+                <!-- Módulo 1 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <span class="badge badge-uclacode me-3">Módulo 1</span> Introducción a la Lógica de Programación y Variables
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: ¿Qué es un algoritmo y cómo pensar como programador?</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">15 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: Variables, tipos de datos primitivos y operadores</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">25 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 3: Estructuras condicionales (If, Else, Switch)</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">30 min</span>
+                                </li>
+                                <!-- Simulacro de examen parcial al final de la lista del módulo -->
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3 bg-opacity-50" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial I: Lógica y Condicionales</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <span class="badge badge-uclacode me-3">Módulo 2</span> Estructuras de Control y Repetición (Ciclos)
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: Ciclos repetitivos (While y Do-While)</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">20 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: El ciclo For y optimización de iteraciones</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">25 min</span>
+                                </li>
+                                <!-- Simulacro de examen parcial al final de la lista del módulo -->
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial II: Ciclos y Bucles</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="accordion-item bg-dark border border-secondary mb-3 rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed bg-dark text-white fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <span class="badge badge-uclacode me-3">Módulo 3</span> Arreglos, Vectores y Matrices
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionModulos">
+                        <div class="accordion-body bg-dark text-muted-custom p-0">
+                            <ul class="list-group list-group-flush rounded-0">
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 1: Almacenamiento en arreglos unidimensionales</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">30 min</span>
+                                </li>
+                                <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-3">
+                                    <span><i class="bi bi-play-circle-fill text-info me-2"></i> Lección 2: Matrices y recorrido de tablas con bucles anidados</span>
+                                    <span class="badge bg-secondary text-dark bg-opacity-25">35 min</span>
+                                </li>
+                                <!-- Simulacro de examen parcial al final de la lista del módulo -->
+                                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center py-3" style="background-color: #161b22 !important;">
+                                    <span class="text-info fw-bold"><i class="bi bi-award-fill me-2"></i> 🎯 Simulacro de Examen Parcial III: Arreglos y Matrices</span>
+                                    <span class="badge badge-uclacode">Evaluación IA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-4 border-top border-secondary text-center text-muted-custom small">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 UCLACODE. Todos los derechos reservados.</p>
+            <p class="mb-0">Plataforma independiente de apoyo académico en programación.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- CARRITO DE COMPRAS FLOTANTE (Solo con sesión iniciada)   -->
+    <!-- ========================================================== -->
+    <div class="cart-widget d-none" id="cartWidget">
+        <div class="cart-box-container" id="cartBox">
+            <div class="cart-box-header">
+                <span class="fw-bold text-white small"><i class="bi bi-cart3 text-info me-1"></i> Tu Carrito</span>
+                <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleCart()"></button>
+            </div>
+            <div class="cart-box-body" id="cartItemsContainer">
+                <p class="text-muted-custom small text-center my-4">Aún no has agregado cursos.</p>
+            </div>
+            <div class="cart-box-footer">
+                <div class="d-flex justify-content-between align-items-center mb-2 small">
+                    <span class="text-muted-custom">Total a pagar:</span>
+                    <strong class="text-info fs-6" id="cartTotal">$0.00</strong>
+                </div>
+                <button type="button" class="btn btn-uclacode w-100 btn-sm py-2" id="btnAbrirPago" onclick="abrirModalPago()" disabled>
+                    <i class="bi bi-credit-card me-1"></i> Pagar
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="cart-toggle-btn" onclick="toggleCart()">
+            <i class="bi bi-cart3"></i>
+            <span>Carrito</span>
+            <span class="badge bg-info text-dark rounded-pill" id="cartCount">0</span>
+        </button>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- VENTANA FLOTANTE (MODAL) DE PAGO MÓVIL                     -->
+    <!-- ========================================================== -->
+    <div class="modal fade" id="modalPagoMovil" tabindex="-1" aria-labelledby="modalPagoMovilLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold text-white" id="modalPagoMovilLabel">
+                        <i class="bi bi-phone text-info me-2"></i>Pago Móvil - UCLACODE
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Tarjeta con datos de Pago Móvil -->
+                    <div class="card bg-dark border border-info p-3 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-uclacode">Datos de Pago Móvil</span>
+                            <strong class="text-info fs-5" id="modalPagoMonto">$0.00</strong>
+                        </div>
+                        <div class="small text-muted-custom">
+                            <div class="mb-1"><strong class="text-white">Banco:</strong> Banesco (0134)</div>
+                            <div class="mb-1"><strong class="text-white">Teléfono:</strong> 0414-0000000</div>
+                            <div class="mb-1"><strong class="text-white">RIF / Cédula:</strong> V-25.000.000</div>
+                            <div id="modalPagoCursos" class="mt-2 text-info"></div>
+                        </div>
+                    </div>
+
+                    <!-- Subir captura del pago realizado -->
+                    <div class="mb-3">
+                        <label for="inputCapturaPago" class="form-label text-white small fw-bold">
+                            <i class="bi bi-upload text-info me-1"></i> Subir captura del pago realizado
+                        </label>
+                        <input type="file" class="form-control bg-dark text-white border-secondary" id="inputCapturaPago" accept="image/*" onchange="validarCapturaPago(event)">
+                        <div id="previewCapturaContainer" class="mt-3 d-none text-center bg-dark p-2 rounded border border-secondary">
+                            <img id="previewCapturaImg" src="" alt="Captura de pago" class="img-fluid rounded" style="max-height: 180px; object-fit: contain;">
+                            <p class="text-success small mt-2 mb-0" id="nombreArchivoCaptura"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-uclacode btn-sm px-4" id="btnSolicitarAcceso" onclick="solicitarAccesoCurso()" disabled>
+                        <i class="bi bi-unlock-fill me-1"></i> Solicitar el acceso al curso
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFCANVAS DE AUTENTICACIÓN (Inicio de sesión / Registro) -->
+    <div class="offcanvas offcanvas-end text-bg-dark border-start border-secondary" tabindex="-1" id="authSidebar" aria-labelledby="authSidebarLabel" style="background-color: var(--uclacode-card) !important;">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title text-white fw-bold" id="authSidebarLabel">
+                <i class="bi bi-code-square text-info"></i> Bienvenido a UCLACODE
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+    
+        <div class="offcanvas-body">
+            <!-- Pestañas de navegación interna (Tabs) para alternar entre Iniciar Sesión y Registrarse -->
+            <ul class="nav nav-pills nav-fill mb-4 bg-dark p-1 rounded border border-secondary" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active text-white" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginContent" type="button" role="tab">Iniciar Sesión</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-white" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerContent" type="button" role="tab">Registrarse</button>
+                </li>
+            </ul>
+
+            <!-- Contenido de las pestañas -->
+            <div class="tab-content" id="authTabsContent">
+                
+                <!-- 1. FORMULARIO DE INICIO DE SESIÓN -->
+                <div class="tab-pane fade show active" id="loginContent" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Correo Institucional</label>
+                            <input type="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Contraseña</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-uclacode w-100 py-2 mt-2">Entrar a mi cuenta</button>
+                    </form>
+                </div>
+
+                <!-- 2. FORMULARIO DE REGISTRO -->
+                <div class="tab-pane fade" id="registerContent" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Nombre Completo</label>
+                            <input type="text" class="form-control" placeholder="Tu nombre">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Correo Institucional</label>
+                            <input type="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Contraseña</label>
+                            <input type="password" class="form-control" placeholder="Crea una contraseña segura">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Confirmacion de contraseña</label>
+                            <input type="password" class="form-control" placeholder="A ver si recuerdas tu contraseña">
+                        </div>
+                        <button type="submit" class="btn btn-uclacode w-100 py-2 mt-2">Crear cuenta nueva</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- WIDGET DE CHATBOT FLOTANTE -->
+    <div class="chat-widget">
+        <div class="chat-box-container" id="chatBox">
+            <div class="chat-box-header">
+                <span class="fw-bold text-white small"><i class="bi bi-robot text-info"></i> Tutor IA - UCLACODE</span>
+                <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleChat()"></button>
+            </div>
+            <div class="chat-box-body d-flex flex-column">
+                <div class="chat-message bot">
+                    ¡Hola! ¿Tienes dudas sobre el contenido de este curso o sobre cómo registrarte? ¡Pregúntame!
+                </div>
+            </div>
+            <div class="chat-box-footer">
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" placeholder="Escribe tu consulta...">
+                    <button class="btn btn-uclacode" type="button"><i class="bi bi-send-fill"></i></button>
+                </div>
+            </div>
+        </div>
+        <button class="chat-toggle-btn" onclick="toggleChat()" id="chatToggleBtn" title="Abrir Asistente IA">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts generales -->
+    <script>
+        let sesionIniciada = false;
+        let carritoCursos = [];
+
+        function toggleSessionState() {
+            sesionIniciada = !sesionIniciada;
+            const btnToggle = document.getElementById('btnToggleSession');
+            const guestAuth = document.getElementById('authButtonsGuest');
+            const loggedAuth = document.getElementById('authButtonsLoggedIn');
+            const guestCurso = document.getElementById('cursoAccesoGuest');
+            const loggedCurso = document.getElementById('cursoAccesoLoggedIn');
+            const cartWidget = document.getElementById('cartWidget');
+
+            if (sesionIniciada) {
+                btnToggle.textContent = 'Simular Sesión: ON';
+                guestAuth.classList.add('d-none');
+                loggedAuth.classList.remove('d-none');
+                loggedAuth.classList.add('d-flex');
+                guestCurso.classList.add('d-none');
+                loggedCurso.classList.remove('d-none');
+                cartWidget.classList.remove('d-none');
+            } else {
+                btnToggle.textContent = 'Simular Sesión: OFF';
+                guestAuth.classList.remove('d-none');
+                loggedAuth.classList.add('d-none');
+                loggedAuth.classList.remove('d-flex');
+                guestCurso.classList.remove('d-none');
+                loggedCurso.classList.add('d-none');
+                cartWidget.classList.add('d-none');
+                document.getElementById('cartBox').style.display = 'none';
+            }
+        }
+
+        function agregarAlCarrito(titulo, precio) {
+            if (!sesionIniciada) return;
+            const existe = carritoCursos.some(item => item.titulo === titulo);
+            if (!existe) {
+                carritoCursos.push({ titulo, precio });
+                renderizarCarrito();
+            }
+            document.getElementById('cartBox').style.display = 'flex';
+        }
+
+        function quitarDelCarrito(index) {
+            carritoCursos.splice(index, 1);
+            renderizarCarrito();
+        }
+
+        function renderizarCarrito() {
+            const container = document.getElementById('cartItemsContainer');
+            const countBadge = document.getElementById('cartCount');
+            const totalText = document.getElementById('cartTotal');
+            const btnPagar = document.getElementById('btnAbrirPago');
+
+            countBadge.textContent = carritoCursos.length;
+
+            if (carritoCursos.length === 0) {
+                container.innerHTML = '<p class="text-muted-custom small text-center my-4">Aún no has agregado cursos.</p>';
+                totalText.textContent = '$0.00';
+                btnPagar.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = carritoCursos.map((curso, idx) => {
+                total += curso.precio;
+                return `
+                    <div class="d-flex justify-content-between align-items-center bg-dark p-2 rounded border border-secondary mb-2 small">
+                        <div class="me-2">
+                            <div class="text-white fw-bold">${curso.titulo}</div>
+                            <div class="text-info">$${curso.precio.toFixed(2)}</div>
+                        </div>
+                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" onclick="quitarDelCarrito(${idx})" title="Quitar">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalText.textContent = `$${total.toFixed(2)}`;
+            btnPagar.disabled = false;
+        }
+
+        function toggleCart() {
+            const cartBox = document.getElementById('cartBox');
+            cartBox.style.display = (cartBox.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function abrirModalPago() {
+            const total = carritoCursos.reduce((acc, item) => acc + item.precio, 0);
+            document.getElementById('modalPagoMonto').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('modalPagoCursos').innerHTML = '<strong>Cursos:</strong> ' + carritoCursos.map(c => c.titulo).join(', ');
+
+            // Reiniciar estado de captura y botón de solicitud
+            document.getElementById('inputCapturaPago').value = '';
+            document.getElementById('previewCapturaContainer').classList.add('d-none');
+            document.getElementById('btnSolicitarAcceso').disabled = true;
+
+            const modal = new bootstrap.Modal(document.getElementById('modalPagoMovil'));
+            modal.show();
+        }
+
+        function validarCapturaPago(event) {
+            const archivo = event.target.files[0];
+            const btnSolicitar = document.getElementById('btnSolicitarAcceso');
+            const previewContainer = document.getElementById('previewCapturaContainer');
+
+            if (!archivo) {
+                btnSolicitar.disabled = true;
+                previewContainer.classList.add('d-none');
+                return;
+            }
+
+            const lector = new FileReader();
+            lector.onload = function(e) {
+                document.getElementById('previewCapturaImg').src = e.target.result;
+                document.getElementById('nombreArchivoCaptura').textContent = `Captura cargada: ${archivo.name}`;
+                previewContainer.classList.remove('d-none');
+                btnSolicitar.disabled = false;
+            };
+            lector.readAsDataURL(archivo);
+        }
+
+        function solicitarAccesoCurso() {
+            alert('Solicitud de acceso enviada. Un administrador verificará tu captura de pago móvil.');
+            carritoCursos = [];
+            renderizarCarrito();
+            document.getElementById('cartBox').style.display = 'none';
+            bootstrap.Modal.getInstance(document.getElementById('modalPagoMovil')).hide();
+        }
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            const toggleBtn = document.getElementById('chatToggleBtn');
+            
+            if (chatBox.style.display === 'flex') {
+                chatBox.style.display = 'none';
+                toggleBtn.style.display = 'flex';
+            } else {
+                chatBox.style.display = 'flex';
+                toggleBtn.style.display = 'none';
+            }
+        }
+
+        function switchTab(tabName) {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const loginContent = document.getElementById('loginContent');
+            const registerContent = document.getElementById('registerContent');
+
+            if (tabName === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+
+                loginContent.classList.add('show', 'active');
+                registerContent.classList.remove('show', 'active');
+            } else {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+
+                registerContent.classList.add('show', 'active');
+                loginContent.classList.remove('show', 'active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Simulacro de Examen</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR SUPERIOR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center gap-3">
+                <a href="./index-log.html" class="btn btn-outline-secondary btn-sm text-white border-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Salir del simulacro
+                </a>
+                <a class="navbar-brand mb-0" href="./index-log.html">
+                    <i class="bi bi-code-slash"></i> UCLACODE
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge badge-uclacode px-3 py-2">
+                    <i class="bi bi-stopwatch me-1"></i> Tiempo restante: <strong id="temporizador">44:59</strong>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. CONTENIDO PRINCIPAL: ENUNCIADO A LA IZQUIERDA / EDITOR A LA DERECHA -->
+    <main class="container-fluid px-4 my-4">
+        <div class="row g-4 align-items-stretch">
+
+            <!-- COLUMNA IZQUIERDA: ENUNCIADO DEL EXAMEN -->
+            <div class="col-lg-5">
+                <div class="card card-curso h-100 p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom border-secondary">
+                        <span class="badge badge-uclacode">Simulacro • Módulo 1</span>
+                        <span class="text-muted-custom small"><i class="bi bi-bar-chart-fill text-info me-1"></i> Dificultad: Principiante</span>
+                    </div>
+
+                    <h4 class="fw-bold text-white mb-3">Examen Parcial I: Lógica y Condicionales</h4>
+
+                    <div class="mb-4">
+                        <h6 class="text-info fw-bold small text-uppercase mb-2">Enunciado</h6>
+                        <p class="text-muted-custom small mb-3">
+                            Escribe un programa en <strong class="text-white">Python</strong> que reciba tres calificaciones numéricas de un estudiante (en escala de 0 a 20) y calcule su promedio final.
+                        </p>
+                        <ul class="text-muted-custom small ps-3 mb-3">
+                            <li class="mb-1">Si alguna nota está fuera del rango <strong class="text-white">[0, 20]</strong>, debe mostrar <code class="text-warning">Error: Nota fuera de rango</code>.</li>
+                            <li class="mb-1">Si el promedio es mayor o igual a <strong class="text-white">10</strong>, debe indicar <code class="text-info">Aprobado</code>.</li>
+                            <li>En caso contrario, debe indicar <code class="text-danger">Reprobado</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-dark p-3 rounded border border-secondary mb-4">
+                        <h6 class="text-white fw-bold small mb-2"><i class="bi bi-terminal text-info me-1"></i> Casos de ejemplo</h6>
+                        <div class="small text-muted-custom mb-2">
+                            <strong class="text-white">Entrada:</strong> <code>15, 12, 18</code><br>
+                            <strong class="text-white">Salida esperada:</strong> <code>Promedio: 15.0 - Aprobado</code>
+                        </div>
+                        <div class="small text-muted-custom mb-0">
+                            <strong class="text-white">Entrada:</strong> <code>8, 9, 7</code><br>
+                            <strong class="text-white">Salida esperada:</strong> <code>Promedio: 8.0 - Reprobado</code>
+                        </div>
+                    </div>
+
+                    <!-- Retroalimentación simulada de la IA -->
+                    <div class="mt-auto bg-dark p-3 rounded border border-info d-none" id="panelFeedbackIA">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-uclacode"><i class="bi bi-cpu me-1"></i> Retroalimentación IA</span>
+                            <strong class="text-info">Puntaje estimado: 18/20</strong>
+                        </div>
+                        <p class="text-muted-custom small mb-0" id="textoFeedbackIA">
+                            Buen manejo de las condiciones y del cálculo del promedio. Recuerda revisar casos límite cuando una nota sea exactamente 0 o 20.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: EDITOR DE CÓDIGO Y PRUEBAS -->
+            <div class="col-lg-7">
+                <div class="card card-curso h-100 p-4 d-flex flex-column">
+
+                    <!-- Barra superior del editor -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-code-square text-info fs-5"></i>
+                            <span class="fw-bold text-white">Editor de Código</span>
+                            <select class="form-select form-select-sm bg-dark text-white border-secondary w-auto ms-2" id="selectorLenguaje">
+                                <option value="Python" selected>Python 3</option>
+                                <option value="C++">C++</option>
+                                <option value="JavaScript">JavaScript</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm text-white border-secondary" onclick="reiniciarCodigo()">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> Reiniciar
+                            </button>
+                            <button type="button" class="btn btn-outline-uclacode btn-sm px-3" onclick="probarCodigo()">
+                                <i class="bi bi-play-fill me-1"></i> Probar código
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Área donde se escribe el código -->
+                    <div class="mb-3 flex-grow-1 d-flex flex-column">
+                        <textarea id="codigoEditor" class="form-control editor-textarea flex-grow-1" spellcheck="false">def evaluar_promedio(n1, n2, n3):
+    for nota in (n1, n2, n3):
+        if nota < 0 or nota > 20:
+            return "Error: Nota fuera de rango"
+    
+    promedio = (n1 + n2 + n3) / 3
+    estado = "Aprobado" if promedio >= 10 else "Reprobado"
+    return f"Promedio: {promedio:.1f} - {estado}"
+
+print(evaluar_promedio(15, 12, 18))</textarea>
+                    </div>
+
+                    <!-- Entrada de prueba rápida + Consola de salida -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-5">
+                            <label for="entradaPrueba" class="form-label text-muted-custom small mb-1">
+                                <i class="bi bi-input-cursor-text text-info me-1"></i> Entrada de prueba (stdin)
+                            </label>
+                            <input type="text" id="entradaPrueba" class="form-control form-control-sm bg-dark text-white border-secondary" value="15, 12, 18">
+                        </div>
+                        <div class="col-md-7 d-flex align-items-end justify-content-md-end">
+                            <button type="button" class="btn btn-uclacode btn-sm px-4 w-100 w-md-auto" onclick="evaluarConIA()">
+                                <i class="bi bi-send-check me-1"></i> Enviar solución
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label text-muted-custom small mb-1">
+                            <i class="bi bi-terminal-fill text-info me-1"></i> Consola de salida
+                        </label>
+                        <div class="consola-salida" id="consolaSalida">
+                            <span class="text-muted-custom">// Haz clic en "Probar código" para ver la salida de prueba...</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="py-4 border-top border-secondary text-center text-muted-custom small mt-4">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 UCLACODE. Todos los derechos reservados.</p>
+            <p class="mb-0">Plataforma independiente de apoyo académico en programación.</p>
+        </div>
+    </footer>
+
+    <!-- WIDGET DE CHATBOT FLOTANTE -->
+    <div class="chat-widget">
+        <div class="chat-box-container" id="chatBox">
+            <div class="chat-box-header">
+                <span class="fw-bold text-white small"><i class="bi bi-robot text-info"></i> Tutor IA - UCLACODE</span>
+                <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleChat()"></button>
+            </div>
+            <div class="chat-box-body d-flex flex-column">
+                <div class="chat-message bot">
+                    ¡Hola! Estoy aquí para orientarte con pistas conceptuales durante el simulacro sin darte la solución directa. ¿En qué te ayudo?
+                </div>
+            </div>
+            <div class="chat-box-footer">
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="Escribe tu consulta...">
+                    <button class="btn btn-uclacode" type="button"><i class="bi bi-send-fill"></i></button>
+                </div>
+            </div>
+        </div>
+        <button class="chat-toggle-btn" onclick="toggleChat()" id="chatToggleBtn" title="Abrir Asistente IA">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const codigoInicial = document.getElementById('codigoEditor').value;
+
+        function probarCodigo() {
+            const lenguaje = document.getElementById('selectorLenguaje').value;
+            const entrada = document.getElementById('entradaPrueba').value.trim();
+            const consola = document.getElementById('consolaSalida');
+
+            const partes = entrada.split(',').map(n => parseFloat(n.trim()));
+            let resultadoSimulado = 'Promedio: 15.0 - Aprobado';
+
+            if (partes.length === 3 && partes.every(n => !isNaN(n))) {
+                if (partes.some(n => n < 0 || n > 20)) {
+                    resultadoSimulado = 'Error: Nota fuera de rango';
+                } else {
+                    const prom = (partes[0] + partes[1] + partes[2]) / 3;
+                    const estado = prom >= 10 ? 'Aprobado' : 'Reprobado';
+                    resultadoSimulado = `Promedio: ${prom.toFixed(1)} - ${estado}`;
+                }
+            }
+
+            consola.innerHTML = `
+                <div class="text-info small mb-1">[${lenguaje}] Ejecutando prueba con entrada: "${entrada || 'vacía'}"</div>
+                <div class="text-white fw-bold">&gt; ${resultadoSimulado}</div>
+                <div class="text-muted-custom small mt-2">Proceso finalizado con código 0.</div>
+            `;
+        }
+
+        function reiniciarCodigo() {
+            document.getElementById('codigoEditor').value = codigoInicial;
+            document.getElementById('consolaSalida').innerHTML = '<span class="text-muted-custom">// Editor reiniciado al código base.</span>';
+            document.getElementById('panelFeedbackIA').classList.add('d-none');
+        }
+
+        function evaluarConIA() {
+            const panelIA = document.getElementById('panelFeedbackIA');
+            panelIA.classList.remove('d-none');
+            document.getElementById('consolaSalida').innerHTML += `
+                <div class="text-info small mt-2">[IA] Solución enviada para revisión automática. Revisa el panel de retroalimentación a la izquierda.</div>
+            `;
+        }
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            const toggleBtn = document.getElementById('chatToggleBtn');
+
+            if (chatBox.style.display === 'flex') {
+                chatBox.style.display = 'none';
+                toggleBtn.style.display = 'flex';
+            } else {
+                chatBox.style.display = 'flex';
+                toggleBtn.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Gestión de Estudiantes</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR DEL ADMINISTRADOR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="./admin-panel.html">
+                <i class="bi bi-shield-lock-fill"></i> UCLACODE <span class="badge badge-uclacode fs-6 ms-1">Admin</span>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarAdmin">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link text-muted-custom" href="./admin-panel.html"><i class="bi bi-bar-chart-line me-1"></i> Reportes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white active fw-bold" href="./admin-estudiante.html"><i class="bi bi-people me-1 text-info"></i> Estudiantes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted-custom" href="./admin-cursos.html"><i class="bi bi-journal-code me-1"></i> Cursos</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Admin Avatar"> Instructor
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary">
+                            <li><a class="dropdown-item" href="./perfil-instructor.html">Configuración</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li><a class="dropdown-item text-danger" href="./index.html">Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+
+        <!-- Cabecera de la sección -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h3 class="fw-bold text-white mb-1"><i class="bi bi-people-fill text-info me-2"></i>Gestión de Estudiantes</h3>
+            </div>
+            <span class="badge badge-uclacode align-self-start align-self-md-auto p-2">Total Registrados: 248</span>
+        </div>
+
+        <!-- 2. APARTADO DE BÚSQUEDA Y FILTROS -->
+        <div class="card banner-destacado p-4 mb-4">
+            <h5 class="fw-bold text-white mb-3 fs-6"><i class="bi bi-filter text-info me-1"></i> Filtrar y Buscar Estudiantes</h5>
+            <div class="row g-3">
+                <!-- Búsqueda por Nombre o Correo -->
+                <div class="col-lg-5">
+                    <label class="form-label text-muted-custom small">Buscar por Nombre o Correo</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-info"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control bg-white" id="inputBusqueda" placeholder="Ej. Carlos Mendoza o 1005.2233344">
+                    </div>
+                </div>
+                <!-- Filtro por Fecha de Actividad -->
+                <div class="col-lg-4">
+                    <label class="form-label text-muted-custom small">Última Fecha de Actividad</label>
+                    <input type="date" class="form-control bg-white text-muted" id="inputFechaFiltro">
+                </div>
+                <!-- Botones de Acción de Filtro -->
+                <div class="col-lg-3 d-flex align-items-end gap-2">
+                    <button class="btn btn-uclacode w-100" type="button"><i class="bi bi-funnel-fill me-1"></i> Aplicar Filtros</button>
+                    <button class="btn btn-outline-secondary text-white border-secondary" type="button" title="Limpiar filtros"><i class="bi bi-arrow-counterclockwise"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. LISTADO DE ESTUDIANTES -->
+        <div class="card banner-destacado overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: var(--uclacode-card);">
+                    <thead class="border-bottom border-secondary text-muted-custom small">
+                        <tr>
+                            <th class="ps-4 py-3">Estudiante</th>
+                            <th class="py-3">Correo Institucional</th>
+                            <th class="py-3">Última Actividad</th>
+                            <th class="py-3">Estado</th>
+                            <th class="text-end pe-4 py-3">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        <!-- Estudiante 1 -->
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Carlos Mendoza</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-019</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">17 Nov 2026, 09:45 AM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Carlos Mendoza', 'carlos.mendoza@ucla.edu.ve', '17 Nov 2026, 09:45 AM', 'Activo', 'Programación I, Estructuras de Datos', '3 Cursos', '85%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" 
+                                            onclick="confirmarSuspension('Carlos Mendoza')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Estudiante 2 -->
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">María Fernanda Rojas</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-042</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">16 Nov 2026, 06:20 PM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('María Fernanda Rojas', 'maria.rojas@ucla.edu.ve', '16 Nov 2026, 06:20 PM', 'Activo', 'Programación Orientada a Objetos', '2 Cursos', '60%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" 
+                                            onclick="confirmarSuspension('María Fernanda Rojas')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Estudiante 3 (Suspendido de ejemplo) -->
+                        <tr class="border-secondary opacity-75">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-secondary" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Pedro José Gómez</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2023-118</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">02 Oct 2026, 11:15 AM</td>
+                            <td><span class="badge bg-danger bg-opacity-25 text-danger">Suspendido</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Pedro José Gómez', 'pedro.gomez@ucla.edu.ve', '02 Oct 2026, 11:15 AM', 'Suspendido', 'Bases de Datos I', '1 Curso', '20%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-success" 
+                                            onclick="alert('Cuenta reactivada con éxito.')">
+                                        <i class="bi bi-check-circle"></i> Reactivar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Estudiante 4 -->
+                        <tr class="border-secondary">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Avatar">
+                                    <div>
+                                        <strong class="text-white d-block">Luis Alejandro Pérez</strong>
+                                        <span class="text-muted-custom small">ID: #UCL-2024-091</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted-custom">1005.22333444.ucla@gmail.com</td>
+                            <td class="text-muted-custom small">15 Nov 2026, 04:10 PM</td>
+                            <td><span class="badge bg-success bg-opacity-25 text-success">Activo</span></td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-uclacode" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalDetallesEstudiante"
+                                            onclick="cargarDetallesEstudiante('Luis Alejandro Pérez', 'luis.perez@ucla.edu.ve', '15 Nov 2026, 04:10 PM', 'Activo', 'Programación I', '1 Curso', '90%')">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </button>
+                                    <button class="btn btn-outline-danger" 
+                                            onclick="confirmarSuspension('Luis Alejandro Pérez')">
+                                        <i class="bi bi-slash-circle"></i> Suspender
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- VENTANA FLOTANTE (MODAL) DE DETALLES DEL ESTUDIANTE        -->
+    <!-- ========================================================== -->
+    <div class="modal fade" id="modalDetallesEstudiante" tabindex="-1" aria-labelledby="modalDetallesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold text-white" id="modalDetallesLabel">
+                        <i class="bi bi-person-badge text-info me-2"></i>Detalles del Estudiante
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <!-- Información General -->
+                        <div class="col-md-6">
+                            <div class="card bg-dark p-3 border border-secondary h-100">
+                                <h6 class="text-white fw-bold mb-3"><i class="bi bi-info-circle text-info me-1"></i> Información Personal</h6>
+                                <p class="mb-2 small"><span class="text-muted-custom">Nombre Completo:</span><br><strong class="text-white" id="detNombre">--</strong></p>
+                                <p class="mb-2 small"><span class="text-muted-custom">Correo Institucional:</span><br><strong class="text-white" id="detCorreo">--</strong></p>
+                                <p class="mb-2 small"><span class="text-muted-custom">Última Actividad:</span><br><strong class="text-white" id="detActividad">--</strong></p>
+                                <p class="mb-0 small"><span class="text-muted-custom">Estado de Cuenta:</span><br><span class="badge bg-success" id="detEstado">Activo</span></p>
+                            </div>
+                        </div>
+                        <!-- Resumen Académico -->
+                        <div class="col-md-6">
+                            <div class="card bg-dark p-3 border border-secondary h-100">
+                                <h6 class="text-white fw-bold mb-3"><i class="bi bi-journal-check text-info me-1"></i> Resumen Académico</h6>
+                                <p class="mb-2 small"><span class="text-muted-custom">Cursos Inscritos:</span><br><strong class="text-white" id="detCursosInscritos">--</strong></p>
+                                <p class="mb-2 small"><span class="text-muted-custom">Listado de Cursos:</span><br><span class="text-info" id="detListaCursos">--</span></p>
+                                <p class="mb-0 small"><span class="text-muted-custom">Progreso General Promedio:</span><br><strong class="text-white" id="detProgreso">--</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-dismiss="modal" onclick="ejecutarSuspensionModal()">
+                        <i class="bi bi-slash-circle me-1"></i> Suspender Cuenta
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Función para inyectar datos en la ventana flotante de detalles
+        function cargarDetallesEstudiante(nombre, correo, actividad, estado, listaCursos, totalCursos, progreso) {
+            document.getElementById('detNombre').textContent = nombre;
+            document.getElementById('detCorreo').textContent = correo;
+            document.getElementById('detActividad').textContent = actividad;
+            document.getElementById('detEstado').textContent = estado;
+            document.getElementById('detListaCursos').textContent = listaCursos;
+            document.getElementById('detCursosInscritos').textContent = totalCursos;
+            document.getElementById('detProgreso').textContent = progreso;
+
+            const badgeEstado = document.getElementById('detEstado');
+            if (estado === 'Activo') {
+                badgeEstado.className = 'badge bg-success';
+            } else {
+                badgeEstado.className = 'badge bg-danger';
+            }
+        }
+
+        // Función de simulación para confirmar la suspensión de la cuenta
+        function confirmarSuspension(nombreEstudiante) {
+            if (confirm(`¿Estás seguro de que deseas suspender la cuenta del estudiante "${nombreEstudiante}"? No podrá acceder a los cursos hasta que sea reactivada.`)) {
+                alert(`La cuenta de ${nombreEstudiante} ha sido suspendida correctamente.`);
+            }
+        }
+
+        function ejecutarSuspensionModal() {
+            const nombre = document.getElementById('detNombre').textContent;
+            alert(`La cuenta de ${nombre} ha sido suspendida desde el panel de detalles.`);
+        }
+    </script>
+</body>
+</html>

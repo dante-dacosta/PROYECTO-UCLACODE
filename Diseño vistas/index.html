@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Aprende Programación y Supera tus Exámenes</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR PÚBLICA -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container px-4">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-code-slash"></i> UCLACODE
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublic">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarPublic">
+                <form class="d-flex mx-auto my-2 my-lg-0 w-50">
+                    <input class="form-control form-control-sm me-2 bg-white" type="search" placeholder="¿Qué concepto de programación quieres aprender hoy?" aria-label="Search">
+                    <button class="btn btn-outline-uclacode" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-white text-decoration-none small p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('login')">Iniciar Sesión</button>
+                    <button class="btn btn-uclacode btn-sm px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Registrarse</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. SECCIÓN HERO (PRINCIPAL) -->
+    <header class="container my-5 py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="badge badge-uclacode mb-3">Plataforma Educativa Universitaria</span>
+                <h1 class="display-4 fw-bold text-white mb-3">Domina la programación y aprueba tus exámenes</h1>
+                <p class="lead text-muted-custom mb-4">Aprende con explicaciones claras, resuelve prácticas en un editor de código integrado y prepárate con simulacros de examen evaluados por IA.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-uclacode btn-lg px-4" data-bs-toggle="offcanvas" data-bs-target="#authSidebar" onclick="switchTab('register')">Empezar ahora</a>
+                    <a href="./catalogo.html" class="btn btn-outline-uclacode btn-lg px-4">Ver Cursos</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card p-4 hero-card border border-secondary text-center">
+                    <div class="py-5">
+                        <i class="bi bi-laptop display-1 text-info mb-3"></i>
+                        <h4 class="text-white fw-bold">UCLACODE</h4>
+                        <p class="text-muted-custom small mb-0">Tu espacio centralizado para el éxito académico en programación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. SECCIÓN DE CARACTERÍSTICAS -->
+    <section id="caracteristicas" class="container my-5 py-4 border-top border-secondary">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">¿Por qué elegir UCLACODE?</h2>
+            <p class="text-muted-custom">Diseñado por estudiantes para optimizar el aprendizaje universitario.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-cpu"></i></div>
+                    <h5 class="fw-bold text-white">Evaluación con IA</h5>
+                    <p class="text-muted-custom small">Recibe calificaciones y retroalimentación constructiva inmediata en tus códigos y simulacros de examen.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-code-square"></i></div>
+                    <h5 class="fw-bold text-white">Editor Integrado</h5>
+                    <p class="text-muted-custom small">Escribe y prueba soluciones directamente en la plataforma bajo condiciones de tiempo real.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-curso h-100 p-4 text-center">
+                    <div class="mb-3 text-info fs-2"><i class="bi bi-chat-dots"></i></div>
+                    <h5 class="fw-bold text-white">Tutor Inteligente</h5>
+                    <p class="text-muted-custom small">Un asistente virtual disponible 24/7 en la esquina inferior para guiarte en tus dudas y catálogos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DESTACADO DE CURSOS -->
+    <section id="cursos" class="container my-5 py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-white mb-0">Cursos Disponibles</h3>
+            <a href="./catalogo.html" class="text-info text-decoration-none small">Ver todos <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <!-- Curso 1 -->
+            <div class="col">
+                <div class="card card-curso h-100">
+                    <img src="https://via.placeholder.com/300x150" class="card-img-top border-bottom border-secondary" alt="Curso">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge badge-uclacode align-self-start mb-2">Fundamentos</span>
+                        <h5 class="card-title fw-bold text-white">Programación I: Lógica y Algoritmos</h5>
+                        <p class="card-text text-muted-custom small">Domina las bases lógicas, condicionales y ciclos para resolver cualquier problema.</p>
+                        <a href="./detalles-curso-carrito.html" class="btn btn-outline-uclacode w-100 btn-sm mt-auto">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Curso 2 -->
+            <div class="col">
+                <div class="card card-curso h-100">
+                    <img src="https://via.placeholder.com/300x150" class="card-img-top border-bottom border-secondary" alt="Curso">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge badge-uclacode align-self-start mb-2">Intermedio</span>
+                        <h5 class="card-title fw-bold text-white">Programación Orientada a Objetos</h5>
+                        <p class="card-text text-muted-custom small">Aprende clases, objetos, herencia y polimorfismo aplicado con ejemplos prácticos.</p>
+                        <a href="./detalles-curso-carrito.html" class="btn btn-outline-uclacode w-100 btn-sm mt-auto">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Curso 3 -->
+            <div class="col">
+                <div class="card card-curso h-100">
+                    <img src="https://via.placeholder.com/300x150" class="card-img-top border-bottom border-secondary" alt="Curso">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge badge-uclacode align-self-start mb-2">Avanzado</span>
+                        <h5 class="card-title fw-bold text-white">Estructuras de Datos y Punteros</h5>
+                        <p class="card-text text-muted-custom small">Gestiona memoria dinámica y estructuras complejas con eficiencia.</p>
+                        <a href="./detalles-curso-carrito.html" class="btn btn-outline-uclacode w-100 btn-sm mt-auto">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="py-4 border-top border-secondary text-center text-muted-custom small">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 UCLACODE. Todos los derechos reservados.</p>
+            <p class="mb-0">Plataforma independiente de apoyo académico en programación.</p>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end text-bg-dark border-start border-secondary" tabindex="-1" id="authSidebar" aria-labelledby="authSidebarLabel" style="background-color: var(--uclacode-card) !important;">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title text-white fw-bold" id="authSidebarLabel">
+                <i class="bi bi-code-square text-info"></i> Bienvenido a UCLACODE
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        
+        <div class="offcanvas-body">
+            <!-- Pestañas de navegación interna (Tabs) para alternar entre Iniciar Sesión y Registrarse -->
+            <ul class="nav nav-pills nav-fill mb-4 bg-dark p-1 rounded border border-secondary" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active text-white" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginContent" type="button" role="tab">Iniciar Sesión</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-white" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerContent" type="button" role="tab">Registrarse</button>
+                </li>
+            </ul>
+
+            <!-- Contenido de las pestañas -->
+            <div class="tab-content" id="authTabsContent">
+                
+                <!-- 1. FORMULARIO DE INICIO DE SESIÓN -->
+                <div class="tab-pane fade show active" id="loginContent" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Correo Institucional</label>
+                            <input type="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Contraseña</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <!-- El boton tiene tipo button solamente para redireccionar al index logeado, luego el tipo debe cambiarse a submit para subir el formulario-->                
+                        <button type="button" class="btn btn-uclacode w-100 py-2 mt-2" onclick="window.location.href='./index-log.html'">Entrar a mi cuenta</button>
+                    </form>
+                </div>
+
+                <!-- 2. FORMULARIO DE REGISTRO -->
+                <div class="tab-pane fade" id="registerContent" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Nombre Completo</label>
+                            <input type="text" class="form-control" placeholder="Tu nombre">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Correo Institucional</label>
+                            <input type="email" class="form-control" placeholder="1005.22333444.ucla@gmail.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Contraseña</label>
+                            <input type="password" class="form-control" placeholder="Crea una contraseña segura">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted-custom small">Confirmacion de contraseña</label>
+                            <input type="password" class="form-control" placeholder="A ver si recuerdas tu contraseña">
+                        </div>
+                        <button type="submit" class="btn btn-uclacode w-100 py-2 mt-2">Crear cuenta nueva</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- WIDGET DE CHATBOT FLOTANTE (Presente en todas las páginas) -->
+    <div class="chat-widget">
+        <!-- Ventana del Chat -->
+        <div class="chat-box-container" id="chatBox">
+            <div class="chat-box-header">
+                <span class="fw-bold text-white small"><i class="bi bi-robot text-info"></i> Tutor IA - UCLACODE</span>
+                <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleChat()"></button>
+            </div>
+            <div class="chat-box-body d-flex flex-column">
+                <div class="chat-message bot">
+                    ¡Hola! ¿Buscas información sobre algún curso de programación o tienes dudas sobre cómo registrarte? ¡Pregúntame!
+                </div>
+            </div>
+            <div class="chat-box-footer">
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="Escribe tu consulta...">
+                    <button class="btn btn-uclacode" type="button"><i class="bi bi-send-fill"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Flotante para abrir/cerrar -->
+        <button class="chat-toggle-btn" onclick="toggleChat()" id="chatToggleBtn" title="Abrir Asistente IA">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para el chat -->
+    <script>
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            const toggleBtn = document.getElementById('chatToggleBtn');
+            
+            if (chatBox.style.display === 'flex') {
+                chatBox.style.display = 'none';
+                toggleBtn.style.display = 'flex';
+            } else {
+                chatBox.style.display = 'flex';
+                toggleBtn.style.display = 'none';
+            }
+        }
+
+        function switchTab(tabName) {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const loginContent = document.getElementById('loginContent');
+            const registerContent = document.getElementById('registerContent');
+
+            if (tabName === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+
+                loginContent.classList.add('show', 'active');
+                registerContent.classList.remove('show', 'active');
+            } else {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+
+                registerContent.classList.add('show', 'active');
+                loginContent.classList.remove('show', 'active');
+            }
+        }
+    </script>
+</body>
+</html>

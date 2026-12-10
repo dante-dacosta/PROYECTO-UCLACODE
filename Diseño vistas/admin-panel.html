@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Panel de Administración</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR DEL ADMINISTRADOR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="./admin-panel.html">
+                <i class="bi bi-shield-lock-fill"></i> UCLACODE <span class="badge badge-uclacode fs-6 ms-1">Admin</span>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarAdmin">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link text-white active fw-bold" href="#reportes"><i class="bi bi-bar-chart-line me-1 text-info"></i> Reportes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted-custom" href="./admin-estudiante.html"><i class="bi bi-people me-1"></i> Estudiantes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted-custom" href="./admin-cursos.html"><i class="bi bi-journal-code me-1"></i> Cursos</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <img src="https://via.placeholder.com/35" class="rounded-circle me-2 border border-info" alt="Admin Avatar"> Instructor
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary">
+                            <li><a class="dropdown-item" href="./perfil-instructor.html">Configuración</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li><a class="dropdown-item text-danger" href="./index.html">Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+
+        <!-- 2. SECCIÓN DE REPORTES Y MÉTRICAS -->
+        <section id="reportes" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-white mb-0"><i class="bi bi-graph-up-arrow text-info me-2"></i>Reportes de Rendimiento y Uso</h3>
+                <button class="btn btn-outline-uclacode btn-sm"><i class="bi bi-stars me-1"></i> Generar Análisis con IA</button>
+            </div>
+
+            <!-- Fila superior: 2 Gráficos de Columnas -->
+            <div class="row g-4 mb-4">
+                <!-- Gráfico 1: Cursos más vendidos -->
+                <div class="col-lg-6">
+                    <div class="card banner-destacado p-4 h-100">
+                        <h5 class="fw-bold text-white mb-1">Cursos Más Vendidos</h5>
+                        <p class="text-muted-custom small mb-3">Total de inscripciones aprobadas por curso</p>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="chartMasVendidos"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico 2: Cursos con mayor porcentaje de completación -->
+                <div class="col-lg-6">
+                    <div class="card banner-destacado p-4 h-100">
+                        <h5 class="fw-bold text-white mb-1">Completación Promedio (%)</h5>
+                        <p class="text-muted-custom small mb-3">Porcentaje promedio de avance de los estudiantes</p>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="chartCompletacion"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila inferior: Gráfico de Líneas (Uso de IA) -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card banner-destacado p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-white mb-1">Consumo y Uso de Inteligencia Artificial</h5>
+                                <p class="text-muted-custom small mb-0">Peticiones mensuales desglosadas por módulo (Chatbot, Corrección de Exámenes y Reportes)</p>
+                            </div>
+                            <span class="badge badge-uclacode">Últimos 6 meses</span>
+                        </div>
+                        <div style="position: relative; height: 280px;">
+                            <canvas id="chartUsoIA"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LISTADO DE PAGOS PENDIENTES POR VERIFICAR -->
+        <section id="pagos">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0"><i class="bi bi-wallet2 text-info me-2"></i>Pagos Pendientes por Verificar</h4>
+                <span class="badge bg-warning text-dark fw-bold">3 pendientes</span>
+            </div>
+
+            <div class="card banner-destacado overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: var(--uclacode-card);">
+                        <thead class="border-bottom border-secondary text-muted-custom small">
+                            <tr>
+                                <th class="ps-4 py-3">Estudiante</th>
+                                <th class="py-3">Curso Solicitado</th>
+                                <th class="py-3">Método</th>
+                                <th class="py-3">Fecha de Pago</th>
+                                <th class="py-3">Monto</th>
+                                <th class="text-end pe-4 py-3">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="border-top-0">
+                            <!-- Fila 1 -->
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">Carlos Mendoza</td>
+                                <td class="text-muted-custom">Programación I: Lógica y Algoritmos</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Pago Móvil</span></td>
+                                <td class="text-muted-custom small">17/11/2026 - 09:45 AM</td>
+                                <td class="text-white fw-bold">$15.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('Carlos Mendoza', 'Programación I: Lógica y Algoritmos', '17/11/2026 - 09:45 AM', '$15.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Captura+Pago+Movil+Ref+8492')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Fila 2 -->
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">María Fernanda Rojas</td>
+                                <td class="text-muted-custom">Estructuras de Datos y Punteros</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Zelle</span></td>
+                                <td class="text-muted-custom small">16/11/2026 - 06:20 PM</td>
+                                <td class="text-white fw-bold">$20.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('María Fernanda Rojas', 'Estructuras de Datos y Punteros', '16/11/2026 - 06:20 PM', '$20.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Comprobante+Zelle+Confirmacion')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Fila 3 -->
+                            <tr class="border-secondary">
+                                <td class="ps-4 fw-bold text-white">Luis Alejandro Pérez</td>
+                                <td class="text-muted-custom">Programación Orientada a Objetos</td>
+                                <td><span class="badge bg-secondary bg-opacity-25 text-info">Transferencia</span></td>
+                                <td class="text-muted-custom small">16/11/2026 - 02:10 PM</td>
+                                <td class="text-white fw-bold">$18.00</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-uclacode btn-sm" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalVerificarPago"
+                                            onclick="cargarDatosPago('Luis Alejandro Pérez', 'Programación Orientada a Objetos', '16/11/2026 - 02:10 PM', '$18.00', 'https://via.placeholder.com/400x550/0d1117/00b4d8?text=Capture+Transferencia+Bancaria')">
+                                        <i class="bi bi-eye me-1"></i> Ver detalles
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- VENTANA FLOTANTE (MODAL) PARA VERIFICAR DETALLES DEL PAGO  -->
+    <!-- ========================================================== -->
+    <div class="modal fade" id="modalVerificarPago" tabindex="-1" aria-labelledby="modalVerificarPagoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold text-white" id="modalVerificarPagoLabel">
+                        <i class="bi bi-receipt text-info me-2"></i>Verificación de Comprobante
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Información del Estudiante y Fecha -->
+                    <div class="bg-dark p-3 rounded border border-secondary mb-3">
+                        <div class="row g-2 small">
+                            <div class="col-6">
+                                <span class="text-muted-custom d-block">Estudiante:</span>
+                                <strong class="text-white" id="modalEstudiante">--</strong>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-muted-custom d-block">Fecha del pago:</span>
+                                <strong class="text-white" id="modalFecha">--</strong>
+                            </div>
+                            <div class="col-8 mt-2">
+                                <span class="text-muted-custom d-block">Curso:</span>
+                                <span class="text-info" id="modalCurso">--</span>
+                            </div>
+                            <div class="col-4 mt-2">
+                                <span class="text-muted-custom d-block">Monto:</span>
+                                <strong class="text-white" id="modalMonto">--</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Captura del Pago Adjunta -->
+                    <p class="text-muted-custom small mb-2"><i class="bi bi-image me-1"></i> Captura adjunta:</p>
+                    <div class="text-center bg-dark p-2 rounded border border-secondary">
+                        <img id="modalCapturaImg" src="" alt="Captura de pago" class="img-fluid rounded" style="max-height: 320px; object-fit: contain;">
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary d-flex justify-content-between">
+                    <!-- Botón de Rechazo (No recibido) -->
+                    <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i> No recibido / Rechazar
+                    </button>
+                    <!-- Botón de Aprobación (Recibido) -->
+                    <button type="button" class="btn btn-uclacode" data-bs-dismiss="modal">
+                        <i class="bi bi-check-circle-fill me-1"></i> Pago recibido (Aprobar)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js CDN para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Función para cargar dinámicamente los datos de cada fila en la ventana flotante
+        function cargarDatosPago(estudiante, curso, fecha, monto, urlImagen) {
+            document.getElementById('modalEstudiante').textContent = estudiante;
+            document.getElementById('modalCurso').textContent = curso;
+            document.getElementById('modalFecha').textContent = fecha;
+            document.getElementById('modalMonto').textContent = monto;
+            document.getElementById('modalCapturaImg').src = urlImagen;
+        }
+
+        // Configuración global de colores para Chart.js en Modo Oscuro
+        Chart.defaults.color = '#8b949e';
+        Chart.defaults.borderColor = '#30363d';
+
+        // 1. Gráfico de Columnas: Cursos Más Vendidos
+        new Chart(document.getElementById('chartMasVendidos'), {
+            type: 'bar',
+            data: {
+                labels: ['Prog. I', 'POO', 'Est. Datos', 'Bases de Datos', 'APIs IA'],
+                datasets: [{
+                    label: 'Estudiantes Inscritos',
+                    data: [65, 48, 42, 30, 25],
+                    backgroundColor: '#00b4d8',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // 2. Gráfico de Columnas: Porcentaje de Completación Promedio
+        new Chart(document.getElementById('chartCompletacion'), {
+            type: 'bar',
+            data: {
+                labels: ['Prog. I', 'POO', 'Est. Datos', 'Bases de Datos', 'APIs IA'],
+                datasets: [{
+                    label: 'Completación (%)',
+                    data: [82, 64, 55, 71, 40],
+                    backgroundColor: 'rgba(0, 180, 216, 0.7)',
+                    borderColor: '#00b4d8',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        max: 100,
+                        ticks: { callback: value => value + '%' }
+                    } 
+                }
+            }
+        });
+
+        // 3. Gráfico de Líneas: Uso de la IA (Chatbot, Exámenes, Reportes)
+        new Chart(document.getElementById('chartUsoIA'), {
+            type: 'line',
+            data: {
+                labels: ['Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'],
+                datasets: [
+                    {
+                        label: 'Consultas Chatbot',
+                        data: [120, 190, 240, 310, 420, 510],
+                        borderColor: '#00b4d8',
+                        backgroundColor: 'rgba(0, 180, 216, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Corrección de Exámenes',
+                        data: [45, 80, 110, 160, 210, 290],
+                        borderColor: '#2ea043',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Generación de Reportes',
+                        data: [10, 15, 18, 25, 30, 42],
+                        borderColor: '#d29922',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { labels: { color: '#f0f6fc' } }
+                },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

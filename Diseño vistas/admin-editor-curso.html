@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCLACODE - Editor de Curso</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR DEL ADMINISTRADOR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center">
+                <a href="./admin-cursos.html" class="btn btn-outline-secondary btn-sm me-3 text-white border-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver a Cursos
+                </a>
+                <a class="navbar-brand mb-0" href="./admin-panel.html">
+                    <i class="bi bi-shield-lock-fill"></i> UCLACODE <span class="badge badge-uclacode fs-6 ms-1">Editor</span>
+                </a>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-uclacode btn-sm px-4" onclick="alert('Todos los cambios del curso han sido guardados correctamente.')">
+                    <i class="bi bi-cloud-check-fill me-1"></i> Guardar cambios
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+
+        <!-- 2. DATOS GENERALES DEL CURSO -->
+        <section class="card banner-destacado p-4 mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0"><i class="bi bi-sliders text-info me-2"></i>Información General del Curso</h4>
+                <span class="badge badge-uclacode">Edición Activa</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label text-muted-custom small">Título del Curso</label>
+                    <input type="text" class="form-control" value="Programación I: Lógica y Algoritmos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted-custom small">Nivel</label>
+                    <select class="form-select bg-dark text-white border-secondary">
+                        <option value="Principiante" selected>Principiante</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-muted-custom small">Descripción del Curso</label>
+                    <textarea class="form-control" rows="3">Aprende desde cero los fundamentos de la lógica computacional, variables, tipos de datos, condicionales, ciclos y resolución de problemas algorítmicos.</textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GESTIÓN DE MÓDULOS -->
+        <section>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                <div>
+                    <h4 class="fw-bold text-white mb-1"><i class="bi bi-layers-fill text-info me-2"></i>Módulos del Curso</h4>
+                    <p class="text-muted-custom small mb-0">Organiza el temario, añade lecciones con sus cuestionarios y configura el examen de cada módulo.</p>
+                </div>
+                <button type="button" class="btn btn-uclacode px-4" onclick="agregarModulo()">
+                    <i class="bi bi-plus-circle me-1"></i> Añadir módulo
+                </button>
+            </div>
+
+            <!-- Contenedor dinámico de módulos -->
+            <div id="contenedorModulos">
+
+                <!-- MÓDULO 1 (Ejemplo precargado) -->
+                <div class="card banner-destacado p-4 mb-4 modulo-card" id="modulo-1">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+                        <span class="badge badge-uclacode fs-6">Módulo 1</span>
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="eliminarElemento('modulo-1')">
+                            <i class="bi bi-trash me-1"></i> Eliminar módulo
+                        </button>
+                    </div>
+
+                    <!-- Título y Descripción del Módulo -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Título del Módulo</label>
+                            <input type="text" class="form-control" value="Introducción a la Lógica de Programación y Variables">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Descripción del Módulo</label>
+                            <textarea class="form-control" rows="2">Fundamentos iniciales sobre algoritmos, tipos de datos primitivos y estructuras condicionales.</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Listado de Lecciones del Módulo -->
+                    <div class="bg-dark p-3 rounded border border-secondary mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="text-white fw-bold mb-0"><i class="bi bi-play-btn-fill text-info me-2"></i>Lecciones del Módulo</h6>
+                            <button type="button" class="btn btn-outline-uclacode btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditorLeccion" onclick="prepararModalLeccion('lista-lecciones-1', null)">
+                                <i class="bi bi-plus-lg me-1"></i> Añadir lección
+                            </button>
+                        </div>
+
+                        <ul class="list-group list-group-flush small" id="lista-lecciones-1">
+                            <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-2 px-0" id="lec-1-1">
+                                <div>
+                                    <i class="bi bi-film text-info me-2"></i>
+                                    <strong>Lección 1: ¿Qué es un algoritmo?</strong>
+                                    <span class="badge bg-secondary bg-opacity-25 text-muted-custom ms-2">Video + Apuntes + 2 preguntas</span>
+                                </div>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-uclacode" data-bs-toggle="modal" data-bs-target="#modalEditorLeccion" onclick="prepararModalLeccion('lista-lecciones-1', '¿Qué es un algoritmo?')">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" onclick="eliminarElemento('lec-1-1')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </li>
+                            <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-2 px-0" id="lec-1-2">
+                                <div>
+                                    <i class="bi bi-film text-info me-2"></i>
+                                    <strong>Lección 2: Variables y operadores</strong>
+                                    <span class="badge bg-secondary bg-opacity-25 text-muted-custom ms-2">Video + Apuntes + 3 preguntas</span>
+                                </div>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-uclacode" data-bs-toggle="modal" data-bs-target="#modalEditorLeccion" onclick="prepararModalLeccion('lista-lecciones-1', 'Variables y operadores')">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" onclick="eliminarElemento('lec-1-2')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Examen al final del Módulo -->
+                    <div class="bg-dark p-3 rounded border border-info">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                            <div>
+                                <span class="badge badge-uclacode mb-1">Evaluación Final del Módulo</span>
+                                <h6 class="text-white fw-bold mb-0" id="titulo-examen-1">
+                                    <i class="bi bi-award-fill text-info me-1"></i> Examen Parcial I: Lógica y Condicionales
+                                </h6>
+                            </div>
+                            <button type="button" class="btn btn-uclacode btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalEditorExamen" onclick="prepararModalExamen('titulo-examen-1')">
+                                <i class="bi bi-sliders2 me-1"></i> Configurar examen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- MODAL 1: EDITOR DE LECCIÓN Y CUESTIONARIO                  -->
+    <!-- ========================================================== -->
+    <div class="modal fade" id="modalEditorLeccion" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold text-white">
+                        <i class="bi bi-play-circle text-info me-2"></i>Editor de Lección
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted-custom small">Título de la Lección</label>
+                            <input type="text" class="form-control" id="lecTituloInput" placeholder="Ej. Estructuras condicionales">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted-custom small">Link del Video de la Lección</label>
+                            <input type="url" class="form-control" id="lecVideoInput" placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Descripción de la Lección</label>
+                            <textarea class="form-control" id="lecDescInput" rows="2" placeholder="Resumen breve de lo que trata el video..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Apuntes de la Lección</label>
+                            <textarea class="form-control" id="lecApuntesInput" rows="4" placeholder="Escribe aquí los conceptos clave, ejemplos de código o notas de estudio para el estudiante..."></textarea>
+                        </div>
+                    </div>
+
+                    <hr class="border-secondary">
+
+                    <!-- Cuestionario de la Lección -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="fw-bold text-white mb-0"><i class="bi bi-patch-question-fill text-info me-2"></i>Cuestionario de Repaso</h5>
+                            <span class="text-muted-custom small">Añade preguntas de selección simple y marca cuál es la respuesta correcta.</span>
+                        </div>
+                        <button type="button" class="btn btn-outline-uclacode btn-sm" onclick="agregarPreguntaCuestionario()">
+                            <i class="bi bi-plus-lg me-1"></i> Añadir pregunta
+                        </button>
+                    </div>
+
+                    <div id="contenedorPreguntasCuestionario">
+                        <!-- Pregunta 1 de ejemplo -->
+                        <div class="card bg-dark border border-secondary p-3 mb-3 pregunta-item" id="preg-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-uclacode">Pregunta</span>
+                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" onclick="eliminarElemento('preg-1')"><i class="bi bi-trash"></i></button>
+                            </div>
+                            <input type="text" class="form-control form-control-sm mb-3" placeholder="Escribe el enunciado de la pregunta..." value="¿Qué símbolo se usa para obtener la dirección de memoria de una variable?">
+                            
+                            <label class="form-label text-muted-custom small mb-2">Opciones de respuesta (selecciona la correcta):</label>
+                            <div class="input-group input-group-sm mb-2">
+                                <div class="input-group-text bg-dark border-secondary">
+                                    <input class="form-check-input mt-0" type="radio" name="resp-preg-1" checked>
+                                </div>
+                                <input type="text" class="form-control" value="&amp; (Ampersand)">
+                            </div>
+                            <div class="input-group input-group-sm mb-2">
+                                <div class="input-group-text bg-dark border-secondary">
+                                    <input class="form-check-input mt-0" type="radio" name="resp-preg-1">
+                                </div>
+                                <input type="text" class="form-control" value="* (Asterisco)">
+                            </div>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-text bg-dark border-secondary">
+                                    <input class="form-check-input mt-0" type="radio" name="resp-preg-1">
+                                </div>
+                                <input type="text" class="form-control" value="# (Numeral)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-uclacode btn-sm px-4" onclick="guardarLeccionModal()">Guardar lección</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL 2: EDITOR DE EXAMEN PARCIAL (CON CRITERIOS IA)       -->
+    <!-- ========================================================== -->
+    <div class="modal fade" id="modalEditorExamen" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content text-bg-dark border border-secondary" style="background-color: var(--uclacode-card) !important;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold text-white">
+                        <i class="bi bi-award-fill text-info me-2"></i>Configurar Examen del Módulo
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Título del Examen</label>
+                        <input type="text" class="form-control" id="examTituloInput" value="Examen Parcial I: Lógica y Condicionales">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">Enunciado del Examen (Problema a resolver por el estudiante)</label>
+                        <textarea class="form-control" id="examEnunciadoInput" rows="4" placeholder="Describe detalladamente el ejercicio de programación que el alumno deberá codificar...">Desarrolle un algoritmo que solicite tres notas parciales de un estudiante, calcule su promedio final e indique si aprobó (nota >= 10) o reprobó, validando que las notas estén entre 0 y 20.</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted-custom small">
+                            <i class="bi bi-cpu text-info me-1"></i> Criterios de Evaluación para la IA (Rúbrica)
+                        </label>
+                        <textarea class="form-control" id="examCriteriosInput" rows="3" placeholder="Indica a la IA qué aspectos debe evaluar y cuánto vale cada uno...">1. Lectura correcta de las tres variables (20%). 2. Validación de rango entre 0 y 20 (30%). 3. Cálculo exacto del promedio (20%). 4. Estructura condicional correcta para aprobado/reprobado (30%).</textarea>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label text-muted-custom small">
+                            <i class="bi bi-terminal text-info me-1"></i> Posibles Resultados / Salidas Esperadas
+                        </label>
+                        <textarea class="form-control" id="examResultadosInput" rows="3" placeholder="Escribe ejemplos de entradas y las salidas esperadas para validar la solución...">Entrada: 15, 12, 18 -> Salida esperada: "Promedio: 15.0 - Aprobado"
+Entrada: 8, 9, 7 -> Salida esperada: "Promedio: 8.0 - Reprobado"
+Entrada: 25, 10, 10 -> Salida esperada: "Error: Nota fuera de rango"</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-secondary text-white border-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-uclacode btn-sm px-4" onclick="guardarExamenModal()">Guardar examen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let contadorModulos = 1;
+        let contadorPreguntas = 1;
+        let listaLeccionesActiva = null;
+        let esNuevaLeccion = false;
+        let tituloExamenActivoId = null;
+
+        // Eliminar cualquier bloque dinámico (módulo, lección o pregunta)
+        function eliminarElemento(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Añadir un nuevo módulo completo al curso
+        function agregarModulo() {
+            contadorModulos++;
+            const modId = `modulo-${contadorModulos}`;
+            const listaLecId = `lista-lecciones-${contadorModulos}`;
+            const tituloExamId = `titulo-examen-${contadorModulos}`;
+
+            const htmlModulo = `
+                <div class="card banner-destacado p-4 mb-4 modulo-card" id="${modId}">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+                        <span class="badge badge-uclacode fs-6">Módulo ${contadorModulos}</span>
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="eliminarElemento('${modId}')">
+                            <i class="bi bi-trash me-1"></i> Eliminar módulo
+                        </button>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Título del Módulo</label>
+                            <input type="text" class="form-control" placeholder="Escribe el título del módulo...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted-custom small">Descripción del Módulo</label>
+                            <textarea class="form-control" rows="2" placeholder="Describe los objetivos de este módulo..."></textarea>
+                        </div>
+                    </div>
+                    <div class="bg-dark p-3 rounded border border-secondary mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="text-white fw-bold mb-0"><i class="bi bi-play-btn-fill text-info me-2"></i>Lecciones del Módulo</h6>
+                            <button type="button" class="btn btn-outline-uclacode btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditorLeccion" onclick="prepararModalLeccion('${listaLecId}', null)">
+                                <i class="bi bi-plus-lg me-1"></i> Añadir lección
+                            </button>
+                        </div>
+                        <ul class="list-group list-group-flush small" id="${listaLecId}"></ul>
+                    </div>
+                    <div class="bg-dark p-3 rounded border border-info">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                            <div>
+                                <span class="badge badge-uclacode mb-1">Evaluación Final del Módulo</span>
+                                <h6 class="text-white fw-bold mb-0" id="${tituloExamId}">
+                                    <i class="bi bi-award-fill text-info me-1"></i> Examen del Módulo ${contadorModulos} (Sin configurar)
+                                </h6>
+                            </div>
+                            <button type="button" class="btn btn-uclacode btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalEditorExamen" onclick="prepararModalExamen('${tituloExamId}')">
+                                <i class="bi bi-sliders2 me-1"></i> Configurar examen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contenedorModulos').insertAdjacentHTML('beforeend', htmlModulo);
+        }
+
+        // Preparar modal de lección (para crear o editar)
+        function prepararModalLeccion(idLista, tituloExistente) {
+            listaLeccionesActiva = idLista;
+            esNuevaLeccion = (tituloExistente === null);
+            document.getElementById('lecTituloInput').value = tituloExistente || '';
+            if (esNuevaLeccion) {
+                document.getElementById('lecVideoInput').value = '';
+                document.getElementById('lecDescInput').value = '';
+                document.getElementById('lecApuntesInput').value = '';
+            }
+        }
+
+        // Añadir una nueva pregunta de selección simple al cuestionario de la lección
+        function agregarPreguntaCuestionario() {
+            contadorPreguntas++;
+            const pregId = `preg-${contadorPreguntas}`;
+            const htmlPregunta = `
+                <div class="card bg-dark border border-secondary p-3 mb-3 pregunta-item" id="${pregId}">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge badge-uclacode">Pregunta</span>
+                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" onclick="eliminarElemento('${pregId}')"><i class="bi bi-trash"></i></button>
+                    </div>
+                    <input type="text" class="form-control form-control-sm mb-3" placeholder="Escribe el enunciado de la pregunta...">
+                    <label class="form-label text-muted-custom small mb-2">Opciones de respuesta (selecciona la correcta):</label>
+                    <div class="input-group input-group-sm mb-2">
+                        <div class="input-group-text bg-dark border-secondary">
+                            <input class="form-check-input mt-0" type="radio" name="resp-${pregId}" checked>
+                        </div>
+                        <input type="text" class="form-control" placeholder="Opción A">
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <div class="input-group-text bg-dark border-secondary">
+                            <input class="form-check-input mt-0" type="radio" name="resp-${pregId}">
+                        </div>
+                        <input type="text" class="form-control" placeholder="Opción B">
+                    </div>
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-text bg-dark border-secondary">
+                            <input class="form-check-input mt-0" type="radio" name="resp-${pregId}">
+                        </div>
+                        <input type="text" class="form-control" placeholder="Opción C">
+                    </div>
+                </div>
+            `;
+            document.getElementById('contenedorPreguntasCuestionario').insertAdjacentHTML('beforeend', htmlPregunta);
+        }
+
+        // Guardar lección desde el modal y agregarla a la lista del módulo si es nueva
+        function guardarLeccionModal() {
+            const titulo = document.getElementById('lecTituloInput').value.trim() || 'Nueva Lección';
+            const totalPreguntas = document.querySelectorAll('#contenedorPreguntasCuestionario .pregunta-item').length;
+
+            if (esNuevaLeccion && listaLeccionesActiva) {
+                const nuevaId = `lec-${Date.now()}`;
+                const htmlLeccion = `
+                    <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center py-2 px-0" id="${nuevaId}">
+                        <div>
+                            <i class="bi bi-film text-info me-2"></i>
+                            <strong>${titulo}</strong>
+                            <span class="badge bg-secondary bg-opacity-25 text-muted-custom ms-2">Video + Apuntes + ${totalPreguntas} preguntas</span>
+                        </div>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-uclacode" data-bs-toggle="modal" data-bs-target="#modalEditorLeccion" onclick="prepararModalLeccion('${listaLeccionesActiva}', '${titulo}')">
+                                <i class="bi bi-pencil"></i> Editar
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" onclick="eliminarElemento('${nuevaId}')">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </li>
+                `;
+                document.getElementById(listaLeccionesActiva).insertAdjacentHTML('beforeend', htmlLeccion);
+            }
+            bootstrap.Modal.getInstance(document.getElementById('modalEditorLeccion')).hide();
+        }
+
+        // Preparar y guardar examen del módulo
+        function prepararModalExamen(idTituloExamen) {
+            tituloExamenActivoId = idTituloExamen;
+        }
+
+        function guardarExamenModal() {
+            const nuevoTitulo = document.getElementById('examTituloInput').value.trim() || 'Examen Parcial';
+            if (tituloExamenActivoId) {
+                document.getElementById(tituloExamenActivoId).innerHTML = `<i class="bi bi-award-fill text-info me-1"></i> ${nuevoTitulo}`;
+            }
+            bootstrap.Modal.getInstance(document.getElementById('modalEditorExamen')).hide();
+        }
+    </script>
+</body>
+</html>
